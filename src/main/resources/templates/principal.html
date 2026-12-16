@@ -12,7 +12,10 @@
     <body id="login-container">
         <h1>Seja Bem-vindo!</h1>
         <ul>
-            <li><a th:href="@{/feed}">login</a></li>
+            <li><a th:href="@{/feed}">Entrar no sistema</a></li>
         </ul>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit">Sair</button>
+        </form>
     </body>
 </html>

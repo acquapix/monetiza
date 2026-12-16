@@ -27,6 +27,7 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/conta")
@@ -70,7 +71,7 @@ public class ContaController implements IController<Conta> {
 	@Override
 	@PostMapping
 	@Operation(summary = "Cria uma conta")
-	public ResponseEntity<Conta> post(@RequestBody Conta conta) {
+	public ResponseEntity<Conta> post(@Valid @RequestBody Conta conta) {
 		service.create(conta);
 
 		URI location = ServletUriComponentsBuilder
@@ -84,7 +85,7 @@ public class ContaController implements IController<Conta> {
 	@Override
 	@PutMapping
 	@Operation(summary = "Atualiza uma conta")
-	public ResponseEntity<Conta> put(@RequestBody Conta conta) {
+	public ResponseEntity<Conta> put(@Valid @RequestBody Conta conta) {
 		if (service.update(conta)) {
 			return ResponseEntity.ok(conta);
 		}
@@ -93,12 +94,11 @@ public class ContaController implements IController<Conta> {
 
 	@Override
 	@PatchMapping
-	@Operation(summary = "Atualiza uma conta")
+	@Operation(summary = "Atualiza parcialmente uma conta")
 	public ResponseEntity<Conta> patch(@RequestBody Conta conta) {
-		if (service.update(conta)) {
-			return ResponseEntity.ok(conta);
-		}
-		return ResponseEntity.notFound().build();
+		return service.patch(conta)
+				.map(ResponseEntity::ok)
+				.orElseGet(() -> ResponseEntity.notFound().build());
 	}
 
 	@Override

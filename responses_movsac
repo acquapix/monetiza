@@ -1,1 +1,13 @@
-{"id":3,"contaId":1,"valor":500.0,"tipo":"SAIDA","descricao":null,"data":null}
+{
+  "id": 3,
+  "valor": 500.00,
+  "tipo": "SAIDA",
+  "tipoColeta": "SECO",
+  "conta": {
+    "id": 1,
+    "agencia": "11111",
+    "numero": "22222",
+    "saldo": 500.00
+  },
+  "data": null
+}

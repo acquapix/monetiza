@@ -1,6 +1,6 @@
 spring:
   datasource:
-    driverClassName: org.h2.Driver
+    driver-class-name: org.h2.Driver
     url: jdbc:h2:mem:test
     username: sa
     password:
@@ -8,13 +8,18 @@ spring:
   h2:
     console:
       enabled: true
-      settings.web-allow-others: true
+      settings:
+        web-allow-others: false
 
   jpa:
     show-sql: true
-    generate-ddl: false
+    hibernate:
+      ddl-auto: create-drop
+
+  flyway:
+    enabled: false
 
 api:
   security:
     token:
-      secret: my-secret-key
+      secret: ${JWT_SECRET:monetiza-dev-jwt-secret-key-change-me-1234567890}

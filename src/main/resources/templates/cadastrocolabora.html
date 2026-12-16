@@ -1,88 +1,45 @@
- <!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" th:href="@{/css/style.css}">
-    <link rel="shortcut icon" href="./favicon.png" type="image/x-icon">
+    <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
     <title>Colaboradores</title>
 </head>
 <body id="table-page-container">
     <div id="table-container">
         <div id="table-header">
-            <h1>Bem vindo(a), <span id="admin-name"></span></h1>
-            <button id="create-btn">+ Cadastrar novo colaborador </button>
+            <h1>Listagem de Cooperativas</h1>
         </div>
         <div id="table-overflow">
             <table>
                 <thead>
                     <tr>
-                        <th class="th-id">Id</th>
+                        <th>ID</th>
                         <th>Nome</th>
-                        <th>E-mail</th>
-                        <th>Senha</th>
-                        <th>Telefone</th>
-                        <th>Endereço</th>
-                        <th>Estado</th>
-                        <th>CPF</th>
-                        <th>Editar dados</th>
-                        <th>Deletar cadastro</th>
+                        <th>CNPJ</th>
+                        <th>Ramo de Atividade</th>
+                        <th>Saldo</th>
+                        <th>Cadastrar coleta</th>
                     </tr>
                 </thead>
-                <tbody id="user-rows">
+                <tbody>
+                    <tr th:each="colaborador : ${colaboradores}">
+                        <td th:text="${colaborador.id}"></td>
+                        <td th:text="${colaborador.nome}"></td>
+                        <td th:text="${colaborador.cnpj}"></td>
+                        <td th:text="${colaborador.ramoAtividade}"></td>
+                        <td th:text="${colaborador.conta != null ? colaborador.conta.saldo : '-'}"></td>
+                        <td>
+                            <a th:if="${colaborador.conta != null}"
+                                th:href="@{/cadastrarcoleta(cooperativaId=${colaborador.id})}">Selecionar</a>
+                        </td>
+                    </tr>
                 </tbody>
             </table>
         </div>
-        
     </div>
-        <form class="hidden modal-form" id="edit-form">
-        <p class="modal-text">Cuidado! Você está editando as informações de um cliente. Prossiga com atenção!</p>
-        <input class="modal-input"type="text" value="" placeholder="Nome">
-        <input class="modal-input" type="text" value="" placeholder="Sobrenome">
-        <input class="modal-input" type="text" value="" placeholder="Telefone">
-        <input class="modal-input" type="text" value="" placeholder="CPF">
-        <input class="modal-input" type="text" value="" placeholder="Endereço">
-        <input class="modal-input" type="text" value="" placeholder="Estado">
-        <input class="modal-input" type="email" value="" placeholder="Email">
-        <input class="modal-input" type="text" value="" placeholder="Senha">
-        <input class="modal-button" type="submit" value="Salvar">
-    </form>
-    <form class="hidden modal-form" id="create-form">
-        <p class="modal-text">Cadastre os dados do novo cliente. Prossiga com atenção!</p>
-        <input class="modal-input" type="text" value="" placeholder="Nome">
-        <input class="modal-input" type="text" value="" placeholder="Sobrenome">
-        <input class="modal-input" type="text" value="" placeholder="Telefone">
-        <input class="modal-input" type="text" value="" placeholder="CPF">
-        <input class="modal-input" type="text" value="" placeholder="Endereço">
-        <input class="modal-input" type="text" value="" placeholder="Estado">
-        <input class="modal-input" type="email" value="" placeholder="Email">
-        <input class="modal-input" type="text" value="" placeholder="Senha">
-        <input class="modal-button" onclick="create(event)" type="button" value="Cadastrar novo usuário">
-    </form>
-    <h1>Listagem de Clientes</h1>
-        <table>
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Nome</th>
-                    <th>CPF</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr th:each="movimentacao : ${entrada}">
-                    <td th:text="${coleta.id}"></td>
-                    <td th:text="${coleta.tipo}"></td>
-                    <td th:text="${cliente.cpf}"></td>
-                    <td><a th:href="@{'/bonificar/' + ${coleta.id}}">Selecionar</a></td>
-                    <td>
-                        <form th:action="@{'/bonificar/' + ${coleta.id}}" method="post">
-                            <input type="submit" value="bonificar">
-                        </form>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-        <a th:href="@{/}">Voltar</a>
-
+    <a th:href="@{/principal}">Voltar</a>
 </body>
 </html>

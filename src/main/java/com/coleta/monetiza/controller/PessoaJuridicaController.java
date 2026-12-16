@@ -27,6 +27,7 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/pessoaJuridica")
@@ -84,7 +85,7 @@ public class PessoaJuridicaController implements IController<PessoaJuridica> {
 			@ApiResponse(responseCode = "500", description = "Erro interno do servidor", content = {
 					@Content(mediaType = "application/json") })
 	})
-	public ResponseEntity<PessoaJuridica> post(@RequestBody PessoaJuridica pessoaJuridica) {
+	public ResponseEntity<PessoaJuridica> post(@Valid @RequestBody PessoaJuridica pessoaJuridica) {
 		service.create(pessoaJuridica);
 
 		URI location = ServletUriComponentsBuilder
@@ -106,7 +107,7 @@ public class PessoaJuridicaController implements IController<PessoaJuridica> {
 			@ApiResponse(responseCode = "404", description = "Cliente não encontrado", content = {
 					@Content(mediaType = "application/json") })
 	})
-	public ResponseEntity<PessoaJuridica> put(@RequestBody PessoaJuridica pessoaJuridica) {
+	public ResponseEntity<PessoaJuridica> put(@Valid @RequestBody PessoaJuridica pessoaJuridica) {
 		if (service.update(pessoaJuridica)) {
 			return ResponseEntity.ok(pessoaJuridica);
 		}
@@ -125,10 +126,9 @@ public class PessoaJuridicaController implements IController<PessoaJuridica> {
 					@Content(mediaType = "application/json") })
 	})
 	public ResponseEntity<PessoaJuridica> patch(@RequestBody PessoaJuridica pessoaJuridica) {
-		if (service.update(pessoaJuridica)) {
-			return ResponseEntity.ok(pessoaJuridica);
-		}
-		return ResponseEntity.notFound().build();
+		return service.patch(pessoaJuridica)
+				.map(ResponseEntity::ok)
+				.orElseGet(() -> ResponseEntity.notFound().build());
 	}
 
 	@Override

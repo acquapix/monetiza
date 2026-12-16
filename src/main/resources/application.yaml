@@ -1,11 +1,8 @@
-management:
-  endpoints:
-    web:
-      exposure:
-        include: '*'
-  info:
-    env:
-      enabled: true
+spring:
+  application:
+    name: Monetiza
+  profiles:
+    default: dev
 
 info:
   application:
@@ -13,6 +10,3 @@ info:
     description: Monetiza
     author: Audrin
     version: '@project.version@'
-spring:
-  profiles:
-    active: dev

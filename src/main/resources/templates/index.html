@@ -15,11 +15,12 @@
             </div>
             <div id="login-card-container">
                 <div class="login-card-style">
-                    <form>
-                        <input type="text" placeholder="E-mail">
-                         <input type="password" placeholder="Senha">
-                        <a th:href="@{/principal}"><button type="button">Login</button></a>
+                    <form th:action="@{/login}" method="post">
+                        <input type="email" name="email" placeholder="E-mail" required>
+                        <input type="password" name="senha" placeholder="Senha" required>
+                        <button type="submit">Login</button>
                     </form>
+                    <p th:if="${erroLogin}" th:text="${erroLogin}"></p>
                     <h1></h1>
                     <p></p>
                     <ul>

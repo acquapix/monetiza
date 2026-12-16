@@ -18,9 +18,9 @@
             <h1>CADASTRAR COLETA PARA COOPERATIVA <span th:text="${cooperativa.nome}"></span></h1>
             <form th:action="@{/cadastrarcoleta}" method=post th:object="${movimentacao}">
                 <input th:name="cooperativaId" type="hidden" th:value="${cooperativa.id}"/>
+                <input th:field="*{tipo}" type="hidden"/>
                 <input th:field="*{valor}" type="number" class="input" id="valor"/>
-                <select th:field="*{tipoColeta}" class="select" id="tipoColeta">
-                    <option value="">Categoria de resíduo</option>
+                <select th:field="*{tipoColeta}" class="select" id="tipoColeta" required>
                     <option value="SECO">Seco</option>
                     <option value="UMIDO">Úmido</option>
                     <option value="ELETROELETRONICO">Eletroeletrônico</option>

@@ -18,9 +18,9 @@
             <h1>CRIAR PESSOA JURÍDICA</h1>
             <p></p>
             <form th:action="@{/cadastroclientepj}" method=post th:object="${cliente}">
-                <input type="text" th:field="*{nome}" placeholder="Nome">
-                <input type="text" th:field="*{endereco}" placeholder="Endereço">
-                <input type="text" th:field="*{cnpj}" placeholder="CNPJ">
+                <input type="text" th:field="*{nome}" placeholder="Nome" required>
+                <input type="text" th:field="*{endereco}" placeholder="Endereço" required>
+                <input type="text" th:field="*{cnpj}" placeholder="CNPJ" required>
                 <input type="text" th:field="*{ramoAtividade}" placeholder="Ramo de atividade">
                 <input type="text" th:field="*{conta.agencia}" placeholder="Agência">
                 <input type="text" th:field="*{conta.numero}" placeholder="Número">

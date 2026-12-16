@@ -1,17 +1,22 @@
 spring:
   datasource:
-    driverClassName: org.postgresql.Driver
+    driver-class-name: org.postgresql.Driver
     url: ${DB_URL}
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
+
   jpa:
-    hibernate.ddl-auto: update
     show-sql: false
+    hibernate:
+      ddl-auto: validate
+
+  flyway:
+    enabled: true
 
 api:
   security:
     token:
-      secret: ${JWT_SECRET:my-secret-key}
+      secret: ${JWT_SECRET}
 
 server:
-  port : ${PORT:8080}
+  port: ${PORT:8080}

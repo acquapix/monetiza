@@ -7,14 +7,18 @@ meta {
 post {
   url: http://localhost:8080/api/movimentacao
   body: json
-  auth: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
 }
 
 body:json {
   {
     "valor": 500,
     "tipo": "SAIDA",
-    "descricao": "teste",
+    "tipoColeta": "SECO",
     "conta": {
       "id": 1
     },

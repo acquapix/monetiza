@@ -5,7 +5,7 @@
   },
   "item": [
     {
-      "name": "criar pessoaColaboradora",
+      "name": "registrar usuario",
       "event": [],
       "request": {
         "method": "POST",
@@ -13,21 +13,96 @@
         "auth": null,
         "description": "",
         "url": {
-          "raw": "http://localhost:8080/api/pessoaColaboradora",
+          "raw": "http://localhost:8080/api/auth/register",
           "protocol": "http",
           "host": [
             "localhost:8080"
           ],
           "path": [
             "api",
-            "pessoaColaboradora"
+            "auth",
+            "register"
           ],
           "query": [],
           "variable": []
         },
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"nome\": \"João\",\n  \"endereco\": \"Rua X, Y\",\n  \"conta\": {\n    \"agencia\": 11111,\n    \"numero\": \"22222\",\n    \"saldo\": 1000\n  },\n  \"cpf\": \"11111111111\",\n  \"profissao\": \"dev\"\n}",
+          "raw": "{\n  \"nome\": \"Ana\",\n  \"email\": \"ana@teste.com\",\n  \"senha\": \"senha1234\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "login",
+      "event": [],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "auth": null,
+        "description": "",
+        "url": {
+          "raw": "http://localhost:8080/api/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost:8080"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"ana@teste.com\",\n  \"senha\": \"senha1234\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "criar pessoaFisica",
+      "event": [],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "description": "",
+        "url": {
+          "raw": "http://localhost:8080/api/pessoaFisica",
+          "protocol": "http",
+          "host": [
+            "localhost:8080"
+          ],
+          "path": [
+            "api",
+            "pessoaFisica"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"João\",\n  \"endereco\": \"Rua X, Y\",\n  \"conta\": {\n    \"agencia\": \"11111\",\n    \"numero\": \"22222\",\n    \"saldo\": 0\n  },\n  \"cpf\": \"52998224725\",\n  \"profissao\": \"dev\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -42,7 +117,16 @@
       "request": {
         "method": "POST",
         "header": [],
-        "auth": null,
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
         "description": "",
         "url": {
           "raw": "http://localhost:8080/api/movimentacao",
@@ -59,7 +143,7 @@
         },
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"valor\": 500,\n  \"tipo\": \"ENTRADA\",\n  \"descricao\": \"teste\",\n  \"conta\": {\n    \"id\": 1\n  },\n  \"data\": \"2024-11-23 15:07\"\n}",
+          "raw": "{\n  \"valor\": 500,\n  \"tipo\": \"ENTRADA\",\n  \"tipoColeta\": \"SECO\",\n  \"conta\": {\n    \"id\": 1\n  },\n  \"data\": \"2024-11-23 15:07\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -74,7 +158,16 @@
       "request": {
         "method": "GET",
         "header": [],
-        "auth": null,
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
         "description": "",
         "url": {
           "raw": "http://localhost:8080/api/conta",
@@ -97,7 +190,16 @@
       "request": {
         "method": "GET",
         "header": [],
-        "auth": null,
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
         "description": "",
         "url": {
           "raw": "http://localhost:8080/api/movimentacao",
@@ -115,22 +217,31 @@
       }
     },
     {
-      "name": "listar pessoas colaboradoras",
+      "name": "listar pessoas fisicas",
       "event": [],
       "request": {
         "method": "GET",
         "header": [],
-        "auth": null,
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
         "description": "",
         "url": {
-          "raw": "http://localhost:8080/api/pessoaColaboradora",
+          "raw": "http://localhost:8080/api/pessoaFisica",
           "protocol": "http",
           "host": [
             "localhost:8080"
           ],
           "path": [
             "api",
-            "pessoaColaboradora"
+            "pessoaFisica"
           ],
           "query": [],
           "variable": []
@@ -143,7 +254,16 @@
       "request": {
         "method": "POST",
         "header": [],
-        "auth": null,
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
         "description": "",
         "url": {
           "raw": "http://localhost:8080/api/movimentacao",
@@ -160,7 +280,7 @@
         },
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"valor\": 500,\n  \"tipo\": \"SAIDA\",\n  \"descricao\": \"teste\",\n  \"conta\": {\n    \"id\": 1\n  },\n  \"data\": \"2024-11-23 15:07\"\n}",
+          "raw": "{\n  \"valor\": 500,\n  \"tipo\": \"SAIDA\",\n  \"tipoColeta\": \"SECO\",\n  \"conta\": {\n    \"id\": 1\n  },\n  \"data\": \"2024-11-23 15:07\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -170,9 +290,42 @@
       }
     },
     {
-      "name": "bruno",
-      "event": []
+      "name": "listar tokens",
+      "event": [],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "description": "",
+        "url": {
+          "raw": "http://localhost:8080/api/token",
+          "protocol": "http",
+          "host": [
+            "localhost:8080"
+          ],
+          "path": [
+            "api",
+            "token"
+          ],
+          "query": [],
+          "variable": []
+        }
+      }
     }
   ],
-  "variable": []
+  "variable": [
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
 }

@@ -1,5 +1,6 @@
 package com.coleta.monetiza.model;
 
+import java.math.BigDecimal;
 import java.util.Calendar;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
@@ -14,6 +15,8 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -29,15 +32,19 @@ public class Movimentacao extends AbstractEntity {
 
 	private static final long serialVersionUID = 1L;
 
-	@Column(name = "vl_valor", nullable = false)
-	private double valor;
+	@Column(name = "vl_valor", nullable = false, precision = 19, scale = 2)
+	@NotNull
+	@Positive
+	private BigDecimal valor;
 
 	@Enumerated(EnumType.STRING)
 	@Column(name = "nm_tipo_movimentacao", nullable = false)
+	@NotNull(message = "O tipo de movimentação é obrigatório")
 	private TipoMovimentacao tipo;
 
 	@Enumerated(EnumType.STRING)
 	@Column(name = "nm_tipo_coleta", nullable = false)
+	@NotNull(message = "O tipo de coleta é obrigatório")
 	private TipoColeta tipoColeta;
 
 	@ManyToOne(cascade = { CascadeType.MERGE })
