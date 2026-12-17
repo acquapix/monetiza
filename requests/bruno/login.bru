@@ -1,0 +1,22 @@
+meta {
+  name: login
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:8080/api/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "ana@teste.com",
+    "senha": "senha1234"
+  }
+}
+
+script:post-response {
+  bru.setVar("token", res.body.token);
+}

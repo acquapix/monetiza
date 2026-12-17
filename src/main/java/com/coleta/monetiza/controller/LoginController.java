@@ -9,6 +9,7 @@ import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.coleta.monetiza.model.Usuario;
+import com.coleta.monetiza.security.SessaoUsuario;
 import com.coleta.monetiza.service.UsuarioService;
 
 import jakarta.servlet.http.HttpServletRequest;
@@ -27,7 +28,7 @@ public class LoginController {
 		try {
 			Usuario usuario = usuarioService.autenticar(email, senha);
 			HttpSession session = request.getSession(true);
-			session.setAttribute("usuarioEmail", usuario.getEmail());
+			SessaoUsuario.autenticar(session, usuario);
 			return "redirect:/principal";
 		} catch (ResponseStatusException ex) {
 			redirectAttributes.addFlashAttribute("erroLogin", "E-mail ou senha inválidos");

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Benefícios')}"></head>
+<body class="app-body">
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<nav th:replace="~{layout :: menu}"></nav>
+<main id="conteudo" class="app-container" tabindex="-1">
+    <section class="painel" aria-labelledby="titulo-pagina">
+        <div class="cabecalho-pagina">
+            <h1 id="titulo-pagina">Benefícios</h1>
+            <p class="texto-suave">Use seus tokens para resgatar vantagens em estabelecimentos parceiros.</p>
+        </div>
+        <p class="resumo-conta">Seu saldo: <strong th:text="${destinador?.tokens != null ? destinador.tokens : 0}">0</strong> tokens</p>
+        <p th:if="${mensagem}" th:text="${mensagem}" class="alerta alerta-sucesso" role="status"></p>
+        <p th:if="${erro}" th:text="${erro}" class="alerta alerta-erro" role="alert"></p>
+        <div class="cards-grid beneficios-grid">
+            <article class="card beneficio-card" th:each="beneficio : ${beneficios}">
+                <h3 th:text="${beneficio.nome}"></h3>
+                <p class="texto-suave" th:text="${beneficio.descricao}"></p>
+                <p class="custo-tokens">Custo: <strong th:text="${beneficio.custoTokens}">0</strong> token(s)</p>
+                <form th:action="@{/beneficios/resgatar}" method="post">
+                    <input type="hidden" name="beneficioId" th:value="${beneficio.id}">
+                    <button type="submit" class="btn" th:disabled="${destinador?.tokens == null or destinador.tokens lt beneficio.custoTokens}" th:aria-label="'Resgatar ' + ${beneficio.nome}">Resgatar benefício</button>
+                    <p class="texto-suave texto-pequeno" th:if="${destinador?.tokens != null and destinador.tokens lt beneficio.custoTokens}">Saldo insuficiente para este benefício.</p>
+                </form>
+            </article>
+        </div>
+        <p th:if="${#lists.isEmpty(beneficios)}" class="texto-suave">Nenhum benefício disponível no momento.</p>
+    </section>
+    <section class="painel" aria-labelledby="titulo-historico">
+        <h2 id="titulo-historico">Histórico de resgates</h2>
+        <div class="tabela-responsiva" role="region" aria-label="Histórico de resgates" tabindex="0">
+            <table class="tabela"><caption class="sr-only">Benefícios já resgatados</caption><thead><tr><th scope="col">Data</th><th scope="col">Benefício</th><th scope="col">Tokens utilizados</th></tr></thead>
+            <tbody><tr th:each="resgate : ${resgates}"><td th:text="${resgate.dataFormatada}"></td><td th:text="${resgate.beneficio.nome}"></td><td th:text="${resgate.tokensUtilizados}"></td></tr><tr th:if="${#lists.isEmpty(resgates)}"><td colspan="3" class="estado-vazio">Nenhum benefício resgatado.</td></tr></tbody></table>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{layout :: creditos}"></footer>
+</body>
+</html>

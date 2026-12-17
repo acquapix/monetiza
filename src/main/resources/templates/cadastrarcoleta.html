@@ -1,60 +1,37 @@
 <!DOCTYPE html>
-<html xmlns="http://www.thymeleaf.org">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" th:href="@{/css/style.css}">
-    <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
-    <title>Cadastro</title>
-</head>
-
-<body id="login-container">
-    <div id="login-img">
-        <img src="./img/peglev-icon.png" alt="PegLev">
-    </div>
-    <div id="login-card-container">
-        <div class="login-card-style">
-            <h1>CADASTRAR COLETA PARA COOPERATIVA <span th:text="${cooperativa.nome}"></span></h1>
-            <form th:action="@{/cadastrarcoleta}" method=post th:object="${movimentacao}">
-                <input th:name="cooperativaId" type="hidden" th:value="${cooperativa.id}"/>
-                <input th:field="*{tipo}" type="hidden"/>
-                <input th:field="*{valor}" type="number" class="input" id="valor"/>
-                <select th:field="*{tipoColeta}" class="select" id="tipoColeta" required>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Cadastrar coleta')}"></head>
+<body class="app-body">
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<nav th:replace="~{layout :: menu}"></nav>
+<main id="conteudo" class="app-container" tabindex="-1">
+    <section class="painel auth-painel" aria-labelledby="titulo-pagina">
+        <div class="cabecalho-pagina">
+            <h1 id="titulo-pagina">Cadastrar coleta</h1>
+            <p class="texto-suave">Cooperativa: <strong th:text="${cooperativa.nome}"></strong></p>
+        </div>
+        <form th:action="@{/cadastrarcoleta}" method="post" th:object="${movimentacao}" class="form-grid">
+            <input th:name="cooperativaId" type="hidden" th:value="${cooperativa.id}">
+            <input th:field="*{tipo}" type="hidden">
+            <div class="campo">
+                <label for="valor">Valor da movimentação (R$)</label>
+                <input th:field="*{valor}" type="number" id="valor" min="0.01" step="0.01" inputmode="decimal" required autofocus>
+            </div>
+            <div class="campo">
+                <label for="tipoColeta">Tipo de resíduo</label>
+                <select th:field="*{tipoColeta}" id="tipoColeta" required>
                     <option value="SECO">Seco</option>
                     <option value="UMIDO">Úmido</option>
-                    <option value="ELETROELETRONICO">Eletroeletrônico</option>
+                    <option value="ELETROELETRONICO">Eletrônico</option>
                 </select>
-                <button type="submit">Cadastrar</button>
-            </form>
-        </div>
-        <p class="credits">Desenvolvido por <a href="https://github.com/audrincp" target="_blank"
-                rel="noopener noreferrer">@audrincp (Github)</a> aplicativo <a href="https://www.peglev.app"
-                target="_blank" rel="noopener noreferrer">PegLevApp</a></p>
-    </div>
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nome</th>
-                <th>CPF</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr th:each="movimentacao : ${entrada}">
-                <td th:text="${coleta.id}"></td>
-                <td th:text="${coleta.tipo}"></td>
-                <td th:text="${cliente.cpf}"></td>
-                <td><a th:href="@{'/registrodaColeta/' + ${coleta.id}}">Selecionar</a></td>
-                <td>
-                    <form th:action="@{'/registrodaColeta/' + ${coleta.id}}" method="post">
-                        <input type="submit" value="bonificar">
-                    </form>
-                </td>
-            </tr>
-        </tbody>
-    </table>
-    <a th:href="@{/}">Voltar</a>
+            </div>
+            <div class="campo-total acoes-formulario">
+                <button type="submit" class="btn">Cadastrar coleta</button>
+                <a th:href="@{/cadastrocolabora}" class="btn btn-secundario">Cancelar</a>
+            </div>
+        </form>
+    </section>
+</main>
+<footer th:replace="~{layout :: creditos}"></footer>
 </body>
-
 </html>

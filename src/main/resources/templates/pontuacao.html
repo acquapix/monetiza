@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Pontuação e tokens')}"></head>
+<body class="app-body">
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<nav th:replace="~{layout :: menu}"></nav>
+<main id="conteudo" class="app-container" tabindex="-1">
+    <section class="painel" aria-labelledby="titulo-pagina">
+        <div class="cabecalho-pagina">
+            <h1 id="titulo-pagina">Pontuação e tokens</h1>
+            <p class="texto-suave">Acompanhe seu saldo e converta os pontos acumulados.</p>
+        </div>
+        <p th:if="${mensagem}" th:text="${mensagem}" class="alerta alerta-sucesso" role="status"></p>
+        <p th:if="${erro}" th:text="${erro}" class="alerta alerta-erro" role="alert"></p>
+        <div class="cards-grid">
+            <div class="card"><h3>Total de pontos</h3><p class="valor-grande" th:text="${destinador?.pontos != null ? destinador.pontos : 0}">0</p></div>
+            <div class="card"><h3>Tokens disponíveis</h3><p class="valor-grande" th:text="${destinador?.tokens != null ? destinador.tokens : 0}">0</p></div>
+            <div class="card"><h3>Como funciona</h3><p th:text="${kgPorPonto} + ' kg = 1 ponto'">1 kg = 1 ponto</p><p th:text="${pontosPorToken} + ' pontos = 1 token'">10 pontos = 1 token</p></div>
+        </div>
+        <form th:action="@{/pontuacao/trocar}" method="post" class="acoes-formulario">
+            <button type="submit" class="btn" th:disabled="${destinador?.pontos == null or destinador.pontos lt pontosPorToken}">Trocar pontos por tokens</button>
+            <p class="texto-suave texto-pequeno" th:if="${destinador?.pontos != null and destinador.pontos lt pontosPorToken}">Acumule pelo menos <span th:text="${pontosPorToken}">10</span> pontos (10 kg) para gerar 1 token.</p>
+        </form>
+    </section>
+    <section class="painel" aria-labelledby="titulo-trocas">
+        <h2 id="titulo-trocas">Histórico de trocas</h2>
+        <div class="tabela-responsiva" role="region" aria-label="Histórico de trocas de pontos por tokens" tabindex="0">
+            <table class="tabela"><caption class="sr-only">Trocas de pontos por tokens</caption><thead><tr><th scope="col">Data</th><th scope="col">Pontos utilizados</th><th scope="col">Tokens gerados</th></tr></thead>
+            <tbody><tr th:each="troca : ${trocas}"><td th:text="${troca.dataFormatada}"></td><td th:text="${troca.pontosUtilizados}"></td><td th:text="${troca.tokensGerados}"></td></tr><tr th:if="${#lists.isEmpty(trocas)}"><td colspan="3" class="estado-vazio">Nenhuma troca realizada.</td></tr></tbody></table>
+        </div>
+    </section>
+    <section class="painel" aria-labelledby="titulo-resgates">
+        <h2 id="titulo-resgates">Histórico de resgates</h2>
+        <div class="tabela-responsiva" role="region" aria-label="Histórico de resgates de benefícios" tabindex="0">
+            <table class="tabela"><caption class="sr-only">Benefícios resgatados com tokens</caption><thead><tr><th scope="col">Data</th><th scope="col">Benefício</th><th scope="col">Tokens utilizados</th></tr></thead>
+            <tbody><tr th:each="resgate : ${resgates}"><td th:text="${resgate.dataFormatada}"></td><td th:text="${resgate.beneficio.nome}"></td><td th:text="${resgate.tokensUtilizados}"></td></tr><tr th:if="${#lists.isEmpty(resgates)}"><td colspan="3" class="estado-vazio">Nenhum benefício resgatado.</td></tr></tbody></table>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{layout :: creditos}"></footer>
+</body>
+</html>

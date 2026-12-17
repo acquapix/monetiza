@@ -21,6 +21,9 @@ import com.coleta.monetiza.model.Movimentacao;
 import com.coleta.monetiza.service.MovimentacaoService;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
@@ -49,17 +52,30 @@ public class MovimentacaoController implements IController<Movimentacao> {
 	@Override
 	@GetMapping(value = "/{id}", produces = "application/json")
 	@Operation(summary = "Retorna uma movimentação pelo ID", description = "Obtém os dados de uma movimentação específica")
+	@ApiResponses(value = {
+			@ApiResponse(responseCode = "200", description = "Resultado com sucesso", content = {
+					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "404", description = "Movimentação não encontrada", content = {
+					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "500", description = "Erro interno do servidor", content = {
+					@Content(mediaType = "application/json") })
+	})
 	public ResponseEntity<Movimentacao> get(@PathVariable("id") Long id) {
 		Optional<Movimentacao> movimentacao = service.findById(id);
 		if (movimentacao.isPresent()) {
 			return ResponseEntity.ok(movimentacao.get());
-			// HTTP 200 OK
 		}
 		return ResponseEntity.notFound().build();
 	}
 
 	@GetMapping(value = "/conta/{id}", produces = "application/json")
 	@Operation(summary = "Retorna as movimentações de uma conta", description = "Obtém todas as movimentações vinculadas a uma conta corrente")
+	@ApiResponses(value = {
+			@ApiResponse(responseCode = "200", description = "Resultado com sucesso", content = {
+					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "500", description = "Erro interno do servidor", content = {
+					@Content(mediaType = "application/json") })
+	})
 	public ResponseEntity<List<Movimentacao>> listarMovimentacaoDaConta(@PathVariable("id") Long id) {
 		return ResponseEntity.ok(service.listarMovimentacaoByContaId(id));
 	}
@@ -67,6 +83,16 @@ public class MovimentacaoController implements IController<Movimentacao> {
 	@Override
 	@PostMapping(produces = "application/json")
 	@Operation(summary = "Cria uma movimentação", description = "Registra uma movimentação financeira e atualiza o saldo e os tokens da conta")
+	@ApiResponses(value = {
+			@ApiResponse(responseCode = "201", description = "Movimentação criada com sucesso", content = {
+					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "400", description = "Dados inválidos ou saldo insuficiente", content = {
+					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "404", description = "Conta não encontrada", content = {
+					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "500", description = "Erro interno do servidor", content = {
+					@Content(mediaType = "application/json") })
+	})
 	public ResponseEntity<Movimentacao> post(@Valid @RequestBody Movimentacao movimentacao) {
 		Optional<Movimentacao> movimentacaoCriada = service.registrar(movimentacao);
 
@@ -86,6 +112,15 @@ public class MovimentacaoController implements IController<Movimentacao> {
 	@Override
 	@DeleteMapping(value = "/{id}")
 	@Operation(summary = "Exclui uma movimentação", description = "Exclui uma movimentação e estorna o impacto dela no saldo e nos tokens da conta")
+	@ApiResponses(value = {
+			@ApiResponse(responseCode = "204", description = "Movimentação excluída com sucesso"),
+			@ApiResponse(responseCode = "404", description = "Movimentação não encontrada", content = {
+					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "409", description = "Estorno não permitido (saldo insuficiente)", content = {
+					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "500", description = "Erro interno do servidor", content = {
+					@Content(mediaType = "application/json") })
+	})
 	public ResponseEntity<Movimentacao> delete(@PathVariable("id") Long id) {
 		if (service.delete(id)) {
 			return ResponseEntity.noContent().build();

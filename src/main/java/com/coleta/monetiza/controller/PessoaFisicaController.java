@@ -82,6 +82,10 @@ public class PessoaFisicaController implements IController<PessoaFisica> {
 	@ApiResponses(value = {
 			@ApiResponse(responseCode = "201", description = "Cliente criado com sucesso", content = {
 					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "400", description = "Dados inválidos", content = {
+					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "409", description = "CPF já cadastrado", content = {
+					@Content(mediaType = "application/json") }),
 			@ApiResponse(responseCode = "500", description = "Erro interno do servidor", content = {
 					@Content(mediaType = "application/json") })
 	})
@@ -135,8 +139,7 @@ public class PessoaFisicaController implements IController<PessoaFisica> {
 	@DeleteMapping(value = "/{id}")
 	@Operation(summary = "Exclui uma pessoa física")
 	@ApiResponses(value = {
-			@ApiResponse(responseCode = "200", description = "Resultado com sucesso", content = {
-					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "204", description = "Pessoa física excluída com sucesso"),
 			@ApiResponse(responseCode = "500", description = "Erro interno do servidor", content = {
 					@Content(mediaType = "application/json") }),
 			@ApiResponse(responseCode = "404", description = "Cliente não encontrado", content = {

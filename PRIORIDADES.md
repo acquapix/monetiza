@@ -129,37 +129,49 @@ Legenda: `[ ]` pendente · `[x]` concluído
 > Decisão: `spring.profiles.default: dev` em `application.yaml` garante fallback. Dev usa H2 (memória), `ddl-auto: create-drop`, Flyway desligado, H2 console habilitado (sem `web-allow-others`). Prod exige `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `JWT_SECRET` via env; usa PostgreSQL driver, `ddl-auto: validate`, Flyway habilitado, sem H2. Maven profiles: `dev` (default) inclui H2; `prod` exclui H2. Dockerfile compila com `-Pprod` e define `SPRING_PROFILES_ACTIVE=prod`. Smoke test dev: API funcional (register, PF, PJ, movimentação, busca, H2 console).
 
 ### 3.3 Testes e tratamento de erros
-- [ ] Criar `src/test` com testes de service/controller para regras financeiras (depósito, saque, tokens, transações).
-- [ ] Adicionar `@RestControllerAdvice` com respostas padronizadas e sem stack trace.
-- [ ] Documentar no README como executar, perfis e variáveis de ambiente.
+- [x] Criar `src/test` com testes de service/controller para regras financeiras (depósito, saque, tokens, transações).
+- [x] Adicionar `@RestControllerAdvice` com respostas padronizadas e sem stack trace.
+- [x] Documentar no README como executar, perfis e variáveis de ambiente.
 - **Critério de aceite:** `mvn test` executa testes; erros retornam JSON limpo (400/404/409/422/500) sem trace.
 
+> Decisão: `src/test` cobre `ContaService` (depósito, saque, tokens, imutabilidade de saldo, exclusão), `MovimentacaoService` (entrada, saída, estorno, listagem), `MovimentacaoController` (MockMvc: 201/400/404/405), `DocumentoValidator` (CPF/CNPJ) e `GlobalExceptionHandler` — 83 testes, todos verdes em `./mvnw test`. O `@RestControllerAdvice` (`GlobalExceptionHandler`) retorna `ErrorResponse` padronizado sem stack trace para 400, 401, 404, 405, 409, 415 e 500; foram adicionados handlers para `HttpRequestMethodNotSupportedException` (405) e `HttpMediaTypeNotSupportedException` (415) e `@NotNull` em `Movimentacao.conta` (conta ausente agora retorna 400 via Bean Validation). O `README.md` documenta execução em dev/prod, Docker, perfis, variáveis de ambiente, autenticação, endpoints e formato de erro.
+>
+> Correção adicional encontrada no smoke test: `spring-boot-starter-security` estava no `pom.xml` sem `SecurityFilterChain`, e o chain padrão bloqueava todas as requisições (inclusive `/api/auth/register`) antes do `AuthInterceptor`. Como o único uso de Spring Security é `BCryptPasswordEncoder` (`spring-security-crypto`, já declarado), o starter foi removido e a autenticação passou a ser feita de fato pelo `AuthInterceptor` (JWT/sessão). Smoke test real confirmou: 401 sem token, register 201, login com JWT, 400 de validação, 405, 415, 404 e criação de conta 201.
+
 ### 3.4 Limpar templates, links e assets
-- [ ] Remover templates órfãos ou conectá-los a endpoints.
-- [ ] Corrigir rotas inexistentes (`/cadastro`, `/cadastrocliente`, `/bonificar`, `/registrodaColeta`, `/movimentacao`).
-- [ ] Corrigir HTML inválido (`feed.html`, `perfil.html`, `index.html`, `principal.html`, `perfilpf.html`, `resultados.html`).
-- [ ] Remover blocos copiados em `cadastrarcoleta.html`/`cadastrocolabora.html` que usam `${entrada}`, `${coleta}`, `${cliente}`.
-- [ ] Adicionar assets faltantes (`favicon.png`, `styles.css`, `/images/perfil.jpg`, `/images/profile.jpg`) ou corrigir referências.
-- [ ] Tornar `perfilusuario.html` dinâmico ou removê-lo.
+- [x] Remover templates órfãos ou conectá-los a endpoints.
+- [x] Corrigir rotas inexistentes (`/cadastro`, `/cadastrocliente`, `/bonificar`, `/registrodaColeta`, `/movimentacao`).
+- [x] Corrigir HTML inválido (`feed.html`, `perfil.html`, `index.html`, `principal.html`, `perfilpf.html`, `resultados.html`).
+- [x] Remover blocos copiados em `cadastrarcoleta.html`/`cadastrocolabora.html` que usam `${entrada}`, `${coleta}`, `${cliente}`.
+- [x] Adicionar assets faltantes (`favicon.png`, `styles.css`, `/images/perfil.jpg`, `/images/profile.jpg`) ou corrigir referências.
+- [x] Tornar `perfilusuario.html` dinâmico ou removê-lo.
 - **Critério de aceite:** todas as páginas acessíveis renderizam sem erro, sem links/recursos 404 e com HTML válido.
 
+> Decisão: 17 templates órfãos removidos (`bonifica`, `cadastrarcliente`, `cadastrarclientepf`, `cadastrarclientepj`, `cadastrocliente`, `cadastrocoleta`, `coleta`, `coletas`, `listaColetas`, `login`, `perfil`, `perfilpf`, `perfilpj`, `perfilusuariopf`, `perfilusuariopj`, `registroColeta`, `registrodaColeta`), restando os 11 realmente renderizados pelo `PageController`. Blocos copiados com `${entrada}`/`${coleta}`/`${cliente}` e rotas `/registrodaColeta` removidos de `cadastrarcoleta.html`; as rotas inexistentes citadas existiam apenas nos templates órfãos. HTML corrigido em `index.html` (fechamento de `li`/`h3`), `principal.html` (`<h1>` dentro de `<title>`), `feed.html` (`<body>` duplicado, título, links `/principal`/`/buscar`, imagem) e `resultados.html` (`<html>`/`xmlns:th` ausentes e `<h3>` dentro de `<tr>`). Referências de CSS/favicon/imagens padronizadas para `/css/style.css`, `/img/peglev-icon.png` e `/img/oleonoel.png` (os arquivos inexistentes `styles.css`, `favicon.png`, `/images/perfil.jpg` e `/images/profile.jpg` deixaram de ser referenciados). `perfilusuario.html` passou a ser dinâmico: `/perfil` lê `usuarioEmail` da sessão, busca via `UsuarioService.buscarPorEmail` e exibe nome/e-mail; sem sessão redireciona para `/`. Smoke test real: `/`, `/principal`, `/feed`, `/perfil`, `/cadastroclientepf`, `/cadastroclientepj`, `/cadastrocolabora`, `/buscar` e assets retornam 200; `/cadastrarcoleta?cooperativaId=999` retorna 404; login web 302 para `/principal`; cadastros PF/PJ via formulário autenticado retornam 200 e `/perfil` exibe nome/e-mail; `./mvnw test` com 83 testes verdes.
+
 ### 3.5 Remover resíduos de React Native do classpath
-- [ ] Remover `src/main/resources/{meuperfil,classecoleta,cadastrauser,cadastrapf,cadastracnpj}`.
+- [x] Remover `src/main/resources/{meuperfil,classecoleta,cadastrauser,cadastrapf,cadastracnpj}`.
 - **Critério de aceite:** nenhum projeto React Native no JAR/recursos do backend.
 
+> Decisão: os 5 diretórios (`meuperfil`, `classecoleta`, `cadastrauser`, `cadastrapf`, `cadastracnpj` — 60 arquivos, cada um um projeto React Native com `App.js`, `app.json`, `package.json`, `babel.config.js`, `README.md` e `.gitignore`) foram removidos de `src/main/resources`; não havia referências a eles no código. Após `./mvnw clean package` (83 testes verdes), o JAR contém apenas `db`, `static` (css + 2 imagens) e os 11 templates Thymeleaf, sem nenhum resíduo React Native.
+
 ### 3.6 Atualizar collections, Swagger e documentos
-- [ ] Corrigir nomes/URLs em `requests/bruno` (`criar pessoaFisica.bru`, `listar pessoas fisicas.bru`, `token.bru`).
-- [ ] Atualizar Postman e remover/mover `response_*` desatualizados.
-- [ ] Ajustar `SwaggerConfig` (nome Monetiza, descrições corretas, tags sem erro).
-- [ ] Revisar anotações `@ApiResponse` (ex.: DELETE retorna 204, não 200).
+- [x] Corrigir nomes/URLs em `requests/bruno` (`criar pessoaFisica.bru`, `listar pessoas fisicas.bru`, `token.bru`).
+- [x] Atualizar Postman e remover/mover `response_*` desatualizados.
+- [x] Ajustar `SwaggerConfig` (nome Monetiza, descrições corretas, tags sem erro).
+- [x] Revisar anotações `@ApiResponse` (ex.: DELETE retorna 204, não 200).
 - **Critério de aceite:** coleções executam sem 404/400 inesperado e Swagger reflete a API real.
+
+> Decisão: Bruno reorganizado na sequência registrar usuário → login (captura `{{token}}` via script) → criar/listar PF → contas/movimentações → tokens, com `saida.bru` ajustado para valor 5 (compatível com o saldo de 10 após a entrada). Postman (`Monetiza.json`) atualizado para 13 requests, com `Content-Type` nos POSTs, bearer `{{token}}` e script de login que salva o token; adicionados listagens por conta, pessoa jurídica e tokens por conta. Arquivos `response_*` desatualizados da raiz removidos. `SwaggerConfig` agora usa título "Monetiza", versão `v1.0.0` e descrição da API de logística reversa; `@ApiResponse` revisados em Auth, Conta, Movimentação, Token, PF e PJ (201 em POST, 204 em DELETE, 400/404/409/401/500 conforme o caso). O smoke test revelou que `springdoc-openapi-starter-webmvc-ui` 2.2.0 era incompatível com Spring Boot 3.4 (`/v3/api-docs` retornava 500); atualizado para 2.7.0. Validação: `./mvnw clean package` com 83 testes verdes; execução real da sequência das collections sem 400/404 inesperado (register 201, login 200, PF/PJ 201, conta/movimentações/tokens 200/201); `/v3/api-docs` 200 com título Monetiza, 18 paths e respostas de DELETE 204/404/409/500, `/swagger-ui/index.html` e `/v3/api-docs/swagger-config` 200.
 
 ---
 
 ## Fase 4 — Baixas / code smells
 
 ### 4.1 `AbstractEntity` e generics
-- [ ] Corrigir `equals`/`hashCode` (ex.: `instanceof`, usar `Objects.hash(id)`).
-- [ ] Ajustar assinaturas de `IController<T>` para evitar `ResponseEntity<?>` genérico demais.
-- [ ] Remover imports/casts/comentários mortos (`MovimentacaoService`, controllers).
+- [x] Corrigir `equals`/`hashCode` (ex.: `instanceof`, usar `Objects.hash(id)`).
+- [x] Ajustar assinaturas de `IController<T>` para evitar `ResponseEntity<?>` genérico demais.
+- [x] Remover imports/casts/comentários mortos (`MovimentacaoService`, controllers).
 - **Critério de aceite:** código compila sem warnings relevantes e sem código morto identificado na revisão.
+
+> Decisão: `AbstractEntity.hashCode()` agora usa `Objects.hash(id)` e `equals()` usa `instanceof AbstractEntity`, comparando o id e preservando a hierarquia (subclasse tipo proxy compatível, sem igualar entidades de tipos diferentes). `IController<T>` passou a declarar `ResponseEntity<T>` em `get`, `put`, `patch` e `delete` (sem `ResponseEntity<?>`). `IService<T>`/`AbstractService<T>` foram limitados a `T extends AbstractEntity`, eliminando o cast `((AbstractEntity) entity).getId()` e tornando `update` nulo-seguro. Removidos os comentários mortos `// HTTP 200 OK` de `ContaController` e `MovimentacaoController`; `MovimentacaoService` não tinha imports/casts/comentários mortos remanescentes. Adicionados 6 testes em `AbstractEntityTest` (total 89). Validação: `./mvnw clean test` com 89 testes verdes e sem warnings de compilação (apenas o aviso externo do Mockito self-attach).

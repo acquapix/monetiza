@@ -1,20 +1,20 @@
-<!DOCTYPE HTML>
-<html xmlns="http://www.thymeleaf.org">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" th:href="@{/css/style.css}">
-        <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
-        <title>
-            SISTEMA CADASTRO DE CLIENTES
-        </title>
-    </head>
-    <body id="login-container">
-        <div id="login-img">
-            <img th:src="@{/img/peglev-icon.png}" alt="PegLev">
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Cadastro concluído')}"></head>
+<body class="app-body">
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<nav th:replace="~{layout :: menu}"></nav>
+<main id="conteudo" class="app-container" tabindex="-1">
+    <section class="painel estado-sucesso" aria-labelledby="titulo-pagina">
+        <span class="marca-sucesso" aria-hidden="true">✓</span>
+        <h1 id="titulo-pagina">Cadastro concluído</h1>
+        <p class="texto-suave">Bem-vindo, <strong th:text="${cliente.nome}"></strong>. Os dados foram cadastrados com sucesso.</p>
+        <div class="acoes-formulario" style="justify-content: center; margin-top: 24px;">
+            <a th:href="@{/principal}" class="btn">Ir para o início</a>
+            <a th:href="@{/feed}" class="btn btn-secundario">Buscar cooperativas</a>
         </div>
-        <h1>
-            <a th:href="@{/feed}">Sucesso! Seja bem-vindo! <span th:text="${cliente.nome}"></span></a>
-        </h1>
-    </body>
+    </section>
+</main>
+<footer th:replace="~{layout :: creditos}"></footer>
+</body>
 </html>

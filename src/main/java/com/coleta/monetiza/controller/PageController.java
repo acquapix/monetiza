@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -15,17 +16,24 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.coleta.monetiza.model.Cliente;
 import com.coleta.monetiza.model.Conta;
 import com.coleta.monetiza.model.Movimentacao;
+import com.coleta.monetiza.model.PerfilUsuario;
 import com.coleta.monetiza.model.PessoaFisica;
 import com.coleta.monetiza.model.PessoaJuridica;
 import com.coleta.monetiza.model.TipoColeta;
 import com.coleta.monetiza.model.TipoMovimentacao;
+import com.coleta.monetiza.model.Usuario;
+import com.coleta.monetiza.security.SessaoUsuario;
+import com.coleta.monetiza.service.DestinadorService;
 import com.coleta.monetiza.service.MovimentacaoService;
 import com.coleta.monetiza.service.PessoaFisicaService;
 import com.coleta.monetiza.service.PessoaJuridicaService;
+import com.coleta.monetiza.service.UsuarioService;
 
-import jakarta.validation.Valid;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
 @Controller
 public class PageController {
@@ -39,18 +47,36 @@ public class PageController {
     @Autowired
     private MovimentacaoService movimentacaoService;
 
+    @Autowired
+    private UsuarioService usuarioService;
+
+    @Autowired
+    private DestinadorService destinadorService;
+
     @GetMapping("/")
     public String index() {
         return "index";
     }
 
     @GetMapping("/principal")
-    public String principal() {
+    public String principal(HttpSession session, Model model) {
+        Usuario usuario = usuarioAtual(session);
+        model.addAttribute("usuario", usuario);
+        if (usuario != null) {
+            PerfilUsuario perfil = perfilDe(usuario);
+            model.addAttribute("perfilNome", perfil.name());
+            model.addAttribute("perfilDescricao", perfil.getDescricao());
+            if (perfil == PerfilUsuario.DESTINADOR) {
+                destinadorService.buscarPorUsuarioEmail(usuario.getEmail())
+                        .ifPresent(destinador -> model.addAttribute("destinador", destinador));
+            }
+        }
         return "principal";
     }
 
     @GetMapping("/feed")
-    public String feed() {
+    public String feed(HttpSession session, Model model) {
+        model.addAttribute("usuario", usuarioAtual(session));
         return "feed";
     }
 
@@ -63,10 +89,18 @@ public class PageController {
     }
 
     @PostMapping("/cadastroclientepf")
-    public String cadastrar(Model model, @ModelAttribute PessoaFisica cliente) {
-        pessoaFisicaService.create(cliente);
-        model.addAttribute("cliente", cliente);
-        return "sucesso";
+    public String cadastrar(Model model, @ModelAttribute PessoaFisica cliente, HttpServletResponse response) {
+        try {
+            pessoaFisicaService.create(cliente);
+            model.addAttribute("cliente", cliente);
+            return "sucesso";
+        } catch (ResponseStatusException ex) {
+            return exibirErroCadastro(model, cliente, "cadastroclientepf", ex.getReason(),
+                    ex.getStatusCode().value(), response);
+        } catch (DataIntegrityViolationException ex) {
+            return exibirErroCadastro(model, cliente, "cadastroclientepf", "CPF já cadastrado",
+                    HttpStatus.CONFLICT.value(), response);
+        }
     }
 
     @GetMapping("/cadastroclientepj")
@@ -78,10 +112,18 @@ public class PageController {
     }
 
     @PostMapping("/cadastroclientepj")
-    public String cadastrar(Model model, @ModelAttribute PessoaJuridica cliente) {
-        pessoaJuridicaService.create(cliente);
-        model.addAttribute("cliente", cliente);
-        return "sucessopj";
+    public String cadastrar(Model model, @ModelAttribute PessoaJuridica cliente, HttpServletResponse response) {
+        try {
+            pessoaJuridicaService.create(cliente);
+            model.addAttribute("cliente", cliente);
+            return "sucessopj";
+        } catch (ResponseStatusException ex) {
+            return exibirErroCadastro(model, cliente, "cadastroclientepj", ex.getReason(),
+                    ex.getStatusCode().value(), response);
+        } catch (DataIntegrityViolationException ex) {
+            return exibirErroCadastro(model, cliente, "cadastroclientepj", "CNPJ já cadastrado",
+                    HttpStatus.CONFLICT.value(), response);
+        }
     }
 
     @GetMapping("/cadastrocolabora")
@@ -91,8 +133,21 @@ public class PageController {
     }
 
     @GetMapping("/perfil")
-    public String perfilUsuario() {
-        return "perfilusuario";
+    public String perfilUsuario(HttpSession session, Model model) {
+        return SessaoUsuario.email(session)
+                .flatMap(usuarioService::buscarPorEmail)
+                .map(usuario -> {
+                    PerfilUsuario perfil = perfilDe(usuario);
+                    model.addAttribute("usuario", usuario);
+                    model.addAttribute("perfilNome", perfil.name());
+                    model.addAttribute("perfilDescricao", perfil.getDescricao());
+                    if (perfil == PerfilUsuario.DESTINADOR) {
+                        destinadorService.buscarPorUsuarioEmail(usuario.getEmail())
+                                .ifPresent(destinador -> model.addAttribute("destinador", destinador));
+                    }
+                    return "perfilusuario";
+                })
+                .orElse("redirect:/");
     }
 
     @GetMapping("/buscar")
@@ -123,7 +178,7 @@ public class PageController {
     }
 
     @PostMapping("/cadastrarcoleta")
-    public String cadastrar(@Valid @ModelAttribute Movimentacao movimentacao, BindingResult bindingResult,
+    public String cadastrar(@ModelAttribute Movimentacao movimentacao, BindingResult bindingResult,
             @RequestParam Long cooperativaId) {
         if (bindingResult.hasErrors()) {
             String mensagem = bindingResult.getAllErrors().stream()
@@ -151,5 +206,24 @@ public class PageController {
                 .filter(cooperativa -> cooperativa.getConta() != null && cooperativa.getConta().getId() != null)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
                         "Cooperativa não encontrada ou sem conta"));
+    }
+
+    private Usuario usuarioAtual(HttpSession session) {
+        return SessaoUsuario.email(session).flatMap(usuarioService::buscarPorEmail).orElse(null);
+    }
+
+    private PerfilUsuario perfilDe(Usuario usuario) {
+        return usuario != null && usuario.getPerfil() != null ? usuario.getPerfil() : PerfilUsuario.ADMIN;
+    }
+
+    private String exibirErroCadastro(Model model, Cliente cliente, String view, String mensagem,
+            int status, HttpServletResponse response) {
+        String mensagemErro = (mensagem == null || mensagem.isBlank())
+                ? "Não foi possível realizar o cadastro"
+                : mensagem;
+        response.setStatus(status);
+        model.addAttribute("cliente", cliente);
+        model.addAttribute("erro", mensagemErro);
+        return view;
     }
 }

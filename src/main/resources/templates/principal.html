@@ -1,21 +1,57 @@
-<!DOCTYPE HTML>
-<html xmlns="http://www.thymeleaf.org">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" th:href="@{/css/style.css}">
-        <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
-        <title>
-            <h1>CADASTRO DE CLIENTES</h1>
-        </title>
-    </head>
-    <body id="login-container">
-        <h1>Seja Bem-vindo!</h1>
-        <ul>
-            <li><a th:href="@{/feed}">Entrar no sistema</a></li>
-        </ul>
-        <form th:action="@{/logout}" method="post">
-            <button type="submit">Sair</button>
-        </form>
-    </body>
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Início')}"></head>
+<body class="app-body">
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<nav th:replace="~{layout :: menu}"></nav>
+<main id="conteudo" class="app-container" tabindex="-1">
+    <section class="painel" aria-labelledby="titulo-pagina">
+        <div class="cabecalho-pagina">
+            <h1 id="titulo-pagina" th:text="'Olá, ' + ${usuario?.nome} + '.'">Olá.</h1>
+            <p class="texto-suave" th:text="${perfilDescricao}"></p>
+        </div>
+
+        <div th:if="${perfilNome == 'DESTINADOR' and destinador != null}">
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Pontos disponíveis</h3>
+                    <p class="valor-grande" th:text="${destinador.pontos}">0</p>
+                </div>
+                <div class="card">
+                    <h3>Tokens disponíveis</h3>
+                    <p class="valor-grande" th:text="${destinador.tokens}">0</p>
+                </div>
+                <div class="card">
+                    <h3>Endereço para coleta</h3>
+                    <p th:text="${destinador.enderecoCompleto}"></p>
+                </div>
+            </div>
+            <div class="acoes-formulario">
+                <a th:href="@{/agendamentocoleta}" class="btn">Agendar uma coleta</a>
+                <a th:href="@{/pontuacao}" class="btn btn-secundario">Ver pontuação</a>
+            </div>
+        </div>
+
+        <div th:if="${perfilNome == 'COLABORADOR'}">
+            <p>Consulte as coletas aguardando atendimento da sua cooperativa.</p>
+            <a th:href="@{/coletasdisponiveis}" class="btn">Ver coletas disponíveis</a>
+        </div>
+
+        <div th:if="${perfilNome == 'COOPERADO'}">
+            <p>Gerencie e consulte as pessoas que colaboram com a sua cooperativa.</p>
+            <a th:href="@{/meuscolaboradores}" class="btn">Ver colaboradores</a>
+        </div>
+
+        <div th:if="${perfilNome == 'ADMIN'}">
+            <p>Acesse os cadastros e acompanhe as cooperativas do sistema.</p>
+            <div class="acoes-formulario">
+                <a th:href="@{/cadastrocolabora}" class="btn">Ver cooperativas</a>
+                <a th:href="@{/cadastroclientepf}" class="btn btn-secundario">Cadastrar pessoa física</a>
+                <a th:href="@{/cadastroclientepj}" class="btn btn-secundario">Cadastrar pessoa jurídica</a>
+            </div>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{layout :: creditos}"></footer>
+</body>
 </html>

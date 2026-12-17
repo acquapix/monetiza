@@ -1,5 +1,7 @@
 package com.coleta.monetiza.service;
 
+import java.util.Optional;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -7,6 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.coleta.monetiza.model.PerfilUsuario;
 import com.coleta.monetiza.model.Usuario;
 import com.coleta.monetiza.repository.UsuarioRepository;
 
@@ -29,6 +32,11 @@ public class UsuarioService extends AbstractService<Usuario> {
 
 	@Transactional
 	public Usuario registrar(String nome, String email, String senha) {
+		return registrar(nome, email, senha, PerfilUsuario.ADMIN);
+	}
+
+	@Transactional
+	public Usuario registrar(String nome, String email, String senha, PerfilUsuario perfil) {
 		String emailNormalizado = email == null ? "" : email.trim().toLowerCase();
 
 		if (repository.existsByEmailIgnoreCase(emailNormalizado)) {
@@ -39,11 +47,18 @@ public class UsuarioService extends AbstractService<Usuario> {
 		usuario.setNome(nome == null ? "" : nome.trim());
 		usuario.setEmail(emailNormalizado);
 		usuario.setSenha(passwordEncoder.encode(senha));
+		usuario.setPerfil(perfil != null ? perfil : PerfilUsuario.ADMIN);
 		return repository.save(usuario);
 	}
 
-	public Usuario autenticar(String email, String senha) {
-		String emailNormalizado = email == null ? "" : email.trim();
+	public Optional<Usuario> buscarPorEmail(String email) {
+		if (email == null || email.isBlank()) {
+			return Optional.empty();
+		}
+		return repository.findByEmailIgnoreCase(email.trim());
+	}
+
+	public Usuario autenticar(String email, String senha) {		String emailNormalizado = email == null ? "" : email.trim();
 		Usuario usuario = repository.findByEmailIgnoreCase(emailNormalizado)
 				.orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Credenciais inválidas"));
 

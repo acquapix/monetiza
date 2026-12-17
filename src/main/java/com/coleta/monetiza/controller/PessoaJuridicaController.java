@@ -82,6 +82,10 @@ public class PessoaJuridicaController implements IController<PessoaJuridica> {
 	@ApiResponses(value = {
 			@ApiResponse(responseCode = "201", description = "Cliente criado com sucesso", content = {
 					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "400", description = "Dados inválidos", content = {
+					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "409", description = "CNPJ já cadastrado", content = {
+					@Content(mediaType = "application/json") }),
 			@ApiResponse(responseCode = "500", description = "Erro interno do servidor", content = {
 					@Content(mediaType = "application/json") })
 	})
@@ -135,8 +139,7 @@ public class PessoaJuridicaController implements IController<PessoaJuridica> {
 	@DeleteMapping(value = "/{id}")
 	@Operation(summary = "Exclui uma pessoa jurídica")
 	@ApiResponses(value = {
-			@ApiResponse(responseCode = "200", description = "Resultado com sucesso", content = {
-					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "204", description = "Pessoa jurídica excluída com sucesso"),
 			@ApiResponse(responseCode = "500", description = "Erro interno do servidor", content = {
 					@Content(mediaType = "application/json") }),
 			@ApiResponse(responseCode = "404", description = "Cliente não encontrado", content = {

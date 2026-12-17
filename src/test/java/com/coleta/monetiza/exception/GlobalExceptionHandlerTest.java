@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.Map;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -14,10 +15,13 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.validation.BeanPropertyBindingResult;
 import org.springframework.validation.FieldError;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
@@ -144,9 +148,37 @@ class GlobalExceptionHandlerTest {
 	}
 
 	@Nested
+	@DisplayName("Método e mídia não suportados")
+	class MethodNotSupportedTests {
+
+		@Test
+		@DisplayName("HttpRequestMethodNotSupportedException retorna 405")
+		void handleMethodNotSupported() {
+			HttpRequestMethodNotSupportedException ex = new HttpRequestMethodNotSupportedException("PUT");
+
+			ResponseEntity<ErrorResponse> response = handler.handleMethodNotSupported(ex, request);
+
+			assertEquals(HttpStatus.METHOD_NOT_ALLOWED.value(), response.getStatusCode().value());
+			assertEquals(405, response.getBody().getStatus());
+			assertTrue(response.getBody().getMessage().contains("PUT"));
+		}
+
+		@Test
+		@DisplayName("HttpMediaTypeNotSupportedException retorna 415")
+		void handleMediaTypeNotSupported() {
+			HttpMediaTypeNotSupportedException ex = new HttpMediaTypeNotSupportedException(
+					MediaType.TEXT_PLAIN, List.of(MediaType.APPLICATION_JSON));
+
+			ResponseEntity<ErrorResponse> response = handler.handleMediaTypeNotSupported(ex, request);
+
+			assertEquals(HttpStatus.UNSUPPORTED_MEDIA_TYPE.value(), response.getStatusCode().value());
+			assertEquals(415, response.getBody().getStatus());
+		}
+	}
+
+	@Nested
 	@DisplayName("Not found errors")
 	class NotFoundTests {
-
 		@Test
 		@DisplayName("NoHandlerFoundException retorna 404")
 		void handleNoHandlerFound() {

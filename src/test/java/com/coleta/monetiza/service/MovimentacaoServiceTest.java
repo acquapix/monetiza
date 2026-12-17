@@ -38,8 +38,6 @@ class MovimentacaoServiceTest {
 	@BeforeEach
 	void setup() {
 		movimentacaoService = new MovimentacaoService(movimentacaoRepository, contaService, validacaoService);
-		// Mock findById on contaService (inherited from AbstractService)
-		when(contaService.findById(anyLong())).thenReturn(Optional.empty());
 	}
 
 	@Nested
@@ -86,12 +84,11 @@ class MovimentacaoServiceTest {
 			mov.setConta(conta);
 
 			when(contaService.findById(999L)).thenReturn(Optional.empty());
-			when(movimentacaoRepository.save(any(Movimentacao.class)))
-					.thenAnswer(inv -> inv.getArgument(0));
 
 			Optional<Movimentacao> resultado = movimentacaoService.registrar(mov);
 
 			assertFalse(resultado.isPresent());
+			verify(movimentacaoRepository, never()).save(any(Movimentacao.class));
 		}
 	}
 

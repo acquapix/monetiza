@@ -8,6 +8,8 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
@@ -106,6 +108,36 @@ public class GlobalExceptionHandler {
 				.path(request.getRequestURI())
 				.build();
 		return ResponseEntity.badRequest().body(response);
+	}
+
+	@ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+	public ResponseEntity<ErrorResponse> handleMethodNotSupported(
+			HttpRequestMethodNotSupportedException ex, HttpServletRequest request) {
+		String message = String.format("Método '%s' não suportado para este recurso", ex.getMethod());
+
+		ErrorResponse response = ErrorResponse.builder()
+				.timestamp(Instant.now())
+				.status(HttpStatus.METHOD_NOT_ALLOWED.value())
+				.error(HttpStatus.METHOD_NOT_ALLOWED.getReasonPhrase())
+				.message(message)
+				.path(request.getRequestURI())
+				.build();
+		return ResponseEntity.status(HttpStatus.METHOD_NOT_ALLOWED).body(response);
+	}
+
+	@ExceptionHandler(HttpMediaTypeNotSupportedException.class)
+	public ResponseEntity<ErrorResponse> handleMediaTypeNotSupported(
+			HttpMediaTypeNotSupportedException ex, HttpServletRequest request) {
+		String message = String.format("Tipo de mídia '%s' não suportado", ex.getContentType());
+
+		ErrorResponse response = ErrorResponse.builder()
+				.timestamp(Instant.now())
+				.status(HttpStatus.UNSUPPORTED_MEDIA_TYPE.value())
+				.error(HttpStatus.UNSUPPORTED_MEDIA_TYPE.getReasonPhrase())
+				.message(message)
+				.path(request.getRequestURI())
+				.build();
+		return ResponseEntity.status(HttpStatus.UNSUPPORTED_MEDIA_TYPE).body(response);
 	}
 
 	@ExceptionHandler({ NoHandlerFoundException.class, NoResourceFoundException.class })

@@ -9,7 +9,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.coleta.monetiza.model.AbstractEntity;
 
-public class AbstractService<T> implements IService<T> {
+public class AbstractService<T extends AbstractEntity> implements IService<T> {
 
 	private JpaRepository<T, Long> repository;
 
@@ -40,7 +40,7 @@ public class AbstractService<T> implements IService<T> {
 
 	@Override
 	public boolean update(T entity) {
-		if (repository.existsById(((AbstractEntity) entity).getId())) {
+		if (entity != null && repository.existsById(entity.getId())) {
 			repository.save(entity);
 			return true;
 		}

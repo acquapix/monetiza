@@ -297,6 +297,14 @@ class ContaServiceTest {
 	@DisplayName("Exclusão de conta")
 	class ExclusaoTests {
 
+		@SuppressWarnings("unchecked")
+		private void mockSemClientesVinculados() {
+			jakarta.persistence.TypedQuery<Long> query = mock(jakarta.persistence.TypedQuery.class);
+			when(entityManager.createQuery(any(String.class), eq(Long.class))).thenReturn(query);
+			when(query.setParameter(any(String.class), any())).thenReturn(query);
+			when(query.getSingleResult()).thenReturn(0L);
+		}
+
 		@Test
 		@DisplayName("Conta com movimentações não pode ser excluída")
 		void contaComMovimentacoesNaoPodeExcluir() {
@@ -320,7 +328,7 @@ class ContaServiceTest {
 
 			when(contaRepository.findById(1L)).thenReturn(Optional.of(conta));
 			when(movimentacaoRepository.existsByContaId(1L)).thenReturn(false);
-			when(entityManager.createQuery(any(String.class))).thenReturn(mock(jakarta.persistence.Query.class));
+			mockSemClientesVinculados();
 
 			assertThrows(org.springframework.web.server.ResponseStatusException.class,
 					() -> contaService.delete(1L));
@@ -335,7 +343,7 @@ class ContaServiceTest {
 
 			when(contaRepository.findById(1L)).thenReturn(Optional.of(conta));
 			when(movimentacaoRepository.existsByContaId(1L)).thenReturn(false);
-			when(entityManager.createQuery(any(String.class))).thenReturn(mock(jakarta.persistence.Query.class));
+			mockSemClientesVinculados();
 			when(tokenService.listarPorConta(1L)).thenReturn(List.of());
 
 			assertTrue(contaService.delete(1L));

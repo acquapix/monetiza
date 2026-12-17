@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#17643a">
+    <meta name="description" content="PegLev — coleta de resíduos, pontos e benefícios.">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="shortcut icon" th:href="@{/img/peglev-icon.png}" type="image/x-icon">
+    <title th:text="${titulo + ' | PegLev'}">PegLev</title>
+</head>
+<body>
+
+<nav th:fragment="menu" class="app-nav" aria-label="Navegação principal">
+    <a th:href="@{/principal}" class="app-brand" aria-label="PegLev — página inicial">PegLev</a>
+    <div class="app-nav-links">
+        <a th:href="@{/principal}">Início</a>
+        <a th:if="${session.usuarioPerfil == 'DESTINADOR'}" th:href="@{/agendamentocoleta}">Agendar coleta</a>
+        <a th:if="${session.usuarioPerfil == 'DESTINADOR'}" th:href="@{/pontuacao}">Pontos e tokens</a>
+        <a th:if="${session.usuarioPerfil == 'DESTINADOR'}" th:href="@{/beneficios}">Benefícios</a>
+        <a th:if="${session.usuarioPerfil == 'DESTINADOR'}" th:href="@{/subtipos}">Subtipos</a>
+        <a th:if="${session.usuarioPerfil == 'COLABORADOR'}" th:href="@{/coletasdisponiveis}">Coletas</a>
+        <a th:if="${session.usuarioPerfil == 'COOPERADO'}" th:href="@{/meuscolaboradores}">Colaboradores</a>
+        <a th:if="${session.usuarioPerfil == 'ADMIN'}" th:href="@{/feed}">Buscar cooperativas</a>
+        <a th:if="${session.usuarioPerfil == 'ADMIN'}" th:href="@{/cadastrocolabora}">Cooperativas</a>
+        <a th:href="@{/perfil}">Perfil</a>
+    </div>
+    <form th:action="@{/logout}" method="post" class="app-nav-sair">
+        <button type="submit">Sair</button>
+    </form>
+</nav>
+
+<nav th:fragment="menuPublico" class="app-nav" aria-label="Navegação pública">
+    <a th:href="@{/}" class="app-brand" aria-label="PegLev — login">PegLev</a>
+    <div class="app-nav-links">
+        <a th:href="@{/}">Entrar</a>
+        <a th:href="@{/cadastrodestinador}">Sou destinador</a>
+        <a th:href="@{/cadastrocolaborador}">Sou colaborador</a>
+        <a th:href="@{/cadastrocooperado}">Sou cooperado</a>
+    </div>
+</nav>
+
+<footer th:fragment="creditos" class="credits">
+    Desenvolvido por <a href="https://github.com/audrincp" target="_blank" rel="noopener noreferrer">@audrincp
+        (GitHub)</a> · Aplicativo <a href="https://www.peglev.app" target="_blank"
+        rel="noopener noreferrer">PegLevApp</a>
+</footer>
+
+</body>
+</html>

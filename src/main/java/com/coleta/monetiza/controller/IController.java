@@ -10,13 +10,13 @@ import org.springframework.http.ResponseEntity;
 public interface IController<T> {
    ResponseEntity<List<T>> getAll();
    ResponseEntity<Page<T>> getAll(Pageable pageable);
-   ResponseEntity<?> get(Long id);
+   ResponseEntity<T> get(Long id);
    ResponseEntity<T> post(T obj);
-   default ResponseEntity<?> put(T obj) {
+   default ResponseEntity<T> put(T obj) {
       return ResponseEntity.status(HttpStatus.METHOD_NOT_ALLOWED).build();
    }
-   default ResponseEntity<?> patch(T obj) {
+   default ResponseEntity<T> patch(T obj) {
       return ResponseEntity.status(HttpStatus.METHOD_NOT_ALLOWED).build();
    }
-   ResponseEntity<?> delete(Long id);
+   ResponseEntity<T> delete(Long id);
 }

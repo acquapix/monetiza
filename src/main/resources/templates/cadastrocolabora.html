@@ -1,27 +1,26 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" th:href="@{/css/style.css}">
-    <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
-    <title>Colaboradores</title>
-</head>
-<body id="table-page-container">
-    <div id="table-container">
-        <div id="table-header">
-            <h1>Listagem de Cooperativas</h1>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Cooperativas')}"></head>
+<body class="app-body">
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<nav th:replace="~{layout :: menu}"></nav>
+<main id="conteudo" class="app-container" tabindex="-1">
+    <section class="painel" aria-labelledby="titulo-pagina">
+        <div class="cabecalho-pagina">
+            <h1 id="titulo-pagina">Cooperativas</h1>
+            <p class="texto-suave">Consulte as cooperativas cadastradas e selecione uma para registrar uma coleta.</p>
         </div>
-        <div id="table-overflow">
-            <table>
+        <div class="tabela-responsiva" role="region" aria-label="Lista de cooperativas" tabindex="0">
+            <table class="tabela tabela-larga">
+                <caption class="sr-only">Cooperativas cadastradas</caption>
                 <thead>
                     <tr>
-                        <th>ID</th>
-                        <th>Nome</th>
-                        <th>CNPJ</th>
-                        <th>Ramo de Atividade</th>
-                        <th>Saldo</th>
-                        <th>Cadastrar coleta</th>
+                        <th scope="col">ID</th>
+                        <th scope="col">Nome</th>
+                        <th scope="col">CNPJ</th>
+                        <th scope="col">Ramo de atividade</th>
+                        <th scope="col">Saldo</th>
+                        <th scope="col">Ação</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -32,14 +31,20 @@
                         <td th:text="${colaborador.ramoAtividade}"></td>
                         <td th:text="${colaborador.conta != null ? colaborador.conta.saldo : '-'}"></td>
                         <td>
-                            <a th:if="${colaborador.conta != null}"
-                                th:href="@{/cadastrarcoleta(cooperativaId=${colaborador.id})}">Selecionar</a>
+                            <a th:if="${colaborador.conta != null}" class="btn btn-pequeno"
+                                th:href="@{/cadastrarcoleta(cooperativaId=${colaborador.id})}"
+                                th:aria-label="'Cadastrar coleta para ' + ${colaborador.nome}">Cadastrar coleta</a>
+                            <span th:unless="${colaborador.conta != null}" class="texto-suave">Sem conta</span>
                         </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(colaboradores)}">
+                        <td colspan="6" class="estado-vazio">Nenhuma cooperativa cadastrada.</td>
                     </tr>
                 </tbody>
             </table>
         </div>
-    </div>
-    <a th:href="@{/principal}">Voltar</a>
+    </section>
+</main>
+<footer th:replace="~{layout :: creditos}"></footer>
 </body>
 </html>

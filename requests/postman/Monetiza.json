@@ -1,331 +1,602 @@
 {
-  "info": {
-    "name": "Monetiza",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
-  },
-  "item": [
-    {
-      "name": "registrar usuario",
-      "event": [],
-      "request": {
-        "method": "POST",
-        "header": [],
-        "auth": null,
-        "description": "",
-        "url": {
-          "raw": "http://localhost:8080/api/auth/register",
-          "protocol": "http",
-          "host": [
-            "localhost:8080"
-          ],
-          "path": [
-            "api",
-            "auth",
-            "register"
-          ],
-          "query": [],
-          "variable": []
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"nome\": \"Ana\",\n  \"email\": \"ana@teste.com\",\n  \"senha\": \"senha1234\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      }
-    },
-    {
-      "name": "login",
-      "event": [],
-      "request": {
-        "method": "POST",
-        "header": [],
-        "auth": null,
-        "description": "",
-        "url": {
-          "raw": "http://localhost:8080/api/auth/login",
-          "protocol": "http",
-          "host": [
-            "localhost:8080"
-          ],
-          "path": [
-            "api",
-            "auth",
-            "login"
-          ],
-          "query": [],
-          "variable": []
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"email\": \"ana@teste.com\",\n  \"senha\": \"senha1234\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      }
-    },
-    {
-      "name": "criar pessoaFisica",
-      "event": [],
-      "request": {
-        "method": "POST",
-        "header": [],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{token}}",
-              "type": "string"
-            }
-          ]
-        },
-        "description": "",
-        "url": {
-          "raw": "http://localhost:8080/api/pessoaFisica",
-          "protocol": "http",
-          "host": [
-            "localhost:8080"
-          ],
-          "path": [
-            "api",
-            "pessoaFisica"
-          ],
-          "query": [],
-          "variable": []
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"nome\": \"João\",\n  \"endereco\": \"Rua X, Y\",\n  \"conta\": {\n    \"agencia\": \"11111\",\n    \"numero\": \"22222\",\n    \"saldo\": 0\n  },\n  \"cpf\": \"52998224725\",\n  \"profissao\": \"dev\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      }
-    },
-    {
-      "name": "entrada",
-      "event": [],
-      "request": {
-        "method": "POST",
-        "header": [],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{token}}",
-              "type": "string"
-            }
-          ]
-        },
-        "description": "",
-        "url": {
-          "raw": "http://localhost:8080/api/movimentacao",
-          "protocol": "http",
-          "host": [
-            "localhost:8080"
-          ],
-          "path": [
-            "api",
-            "movimentacao"
-          ],
-          "query": [],
-          "variable": []
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"valor\": 500,\n  \"tipo\": \"ENTRADA\",\n  \"tipoColeta\": \"SECO\",\n  \"conta\": {\n    \"id\": 1\n  },\n  \"data\": \"2024-11-23 15:07\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      }
-    },
-    {
-      "name": "listar contas",
-      "event": [],
-      "request": {
-        "method": "GET",
-        "header": [],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{token}}",
-              "type": "string"
-            }
-          ]
-        },
-        "description": "",
-        "url": {
-          "raw": "http://localhost:8080/api/conta",
-          "protocol": "http",
-          "host": [
-            "localhost:8080"
-          ],
-          "path": [
-            "api",
-            "conta"
-          ],
-          "query": [],
-          "variable": []
-        }
-      }
-    },
-    {
-      "name": "listar movimentacoes",
-      "event": [],
-      "request": {
-        "method": "GET",
-        "header": [],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{token}}",
-              "type": "string"
-            }
-          ]
-        },
-        "description": "",
-        "url": {
-          "raw": "http://localhost:8080/api/movimentacao",
-          "protocol": "http",
-          "host": [
-            "localhost:8080"
-          ],
-          "path": [
-            "api",
-            "movimentacao"
-          ],
-          "query": [],
-          "variable": []
-        }
-      }
-    },
-    {
-      "name": "listar pessoas fisicas",
-      "event": [],
-      "request": {
-        "method": "GET",
-        "header": [],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{token}}",
-              "type": "string"
-            }
-          ]
-        },
-        "description": "",
-        "url": {
-          "raw": "http://localhost:8080/api/pessoaFisica",
-          "protocol": "http",
-          "host": [
-            "localhost:8080"
-          ],
-          "path": [
-            "api",
-            "pessoaFisica"
-          ],
-          "query": [],
-          "variable": []
-        }
-      }
-    },
-    {
-      "name": "saida",
-      "event": [],
-      "request": {
-        "method": "POST",
-        "header": [],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{token}}",
-              "type": "string"
-            }
-          ]
-        },
-        "description": "",
-        "url": {
-          "raw": "http://localhost:8080/api/movimentacao",
-          "protocol": "http",
-          "host": [
-            "localhost:8080"
-          ],
-          "path": [
-            "api",
-            "movimentacao"
-          ],
-          "query": [],
-          "variable": []
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"valor\": 500,\n  \"tipo\": \"SAIDA\",\n  \"tipoColeta\": \"SECO\",\n  \"conta\": {\n    \"id\": 1\n  },\n  \"data\": \"2024-11-23 15:07\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      }
-    },
-    {
-      "name": "listar tokens",
-      "event": [],
-      "request": {
-        "method": "GET",
-        "header": [],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{token}}",
-              "type": "string"
-            }
-          ]
-        },
-        "description": "",
-        "url": {
-          "raw": "http://localhost:8080/api/token",
-          "protocol": "http",
-          "host": [
-            "localhost:8080"
-          ],
-          "path": [
-            "api",
-            "token"
-          ],
-          "query": [],
-          "variable": []
-        }
-      }
-    }
-  ],
-  "variable": [
-    {
-      "key": "token",
-      "value": ""
-    }
-  ]
+    "info":  {
+                 "name":  "Monetiza",
+                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+             },
+    "item":  [
+                 {
+                     "name":  "registrar usuario",
+                     "event":  [
+
+                               ],
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "auth":  null,
+                                     "description":  "",
+                                     "url":  {
+                                                 "raw":  "http://localhost:8080/api/auth/register",
+                                                 "protocol":  "http",
+                                                 "host":  [
+                                                              "localhost:8080"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "auth",
+                                                              "register"
+                                                          ],
+                                                 "query":  [
+
+                                                           ],
+                                                 "variable":  [
+
+                                                              ]
+                                             },
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"nome\": \"Ana\",\n  \"email\": \"ana@teste.com\",\n  \"senha\": \"senha1234\"\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              }
+                                 }
+                 },
+                 {
+                     "name":  "login",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "auth":  null,
+                                     "description":  "",
+                                     "url":  {
+                                                 "raw":  "http://localhost:8080/api/auth/login",
+                                                 "protocol":  "http",
+                                                 "host":  [
+                                                              "localhost:8080"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "auth",
+                                                              "login"
+                                                          ],
+                                                 "query":  [
+
+                                                           ],
+                                                 "variable":  [
+
+                                                              ]
+                                             },
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"email\": \"ana@teste.com\",\n  \"senha\": \"senha1234\"\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.collectionVariables.set(\"token\", pm.response.json().token);"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "criar pessoaFisica",
+                     "event":  [
+
+                               ],
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "auth":  {
+                                                  "type":  "bearer",
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "value":  "{{token}}",
+                                                                     "type":  "string"
+                                                                 }
+                                                             ]
+                                              },
+                                     "description":  "",
+                                     "url":  {
+                                                 "raw":  "http://localhost:8080/api/pessoaFisica",
+                                                 "protocol":  "http",
+                                                 "host":  [
+                                                              "localhost:8080"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "pessoaFisica"
+                                                          ],
+                                                 "query":  [
+
+                                                           ],
+                                                 "variable":  [
+
+                                                              ]
+                                             },
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"nome\": \"João\",\n  \"endereco\": \"Rua X, Y\",\n  \"conta\": {\n    \"agencia\": \"11111\",\n    \"numero\": \"22222\",\n    \"saldo\": 0\n  },\n  \"cpf\": \"52998224725\",\n  \"profissao\": \"dev\"\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              }
+                                 }
+                 },
+                 {
+                     "name":  "entrada",
+                     "event":  [
+
+                               ],
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "auth":  {
+                                                  "type":  "bearer",
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "value":  "{{token}}",
+                                                                     "type":  "string"
+                                                                 }
+                                                             ]
+                                              },
+                                     "description":  "",
+                                     "url":  {
+                                                 "raw":  "http://localhost:8080/api/movimentacao",
+                                                 "protocol":  "http",
+                                                 "host":  [
+                                                              "localhost:8080"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "movimentacao"
+                                                          ],
+                                                 "query":  [
+
+                                                           ],
+                                                 "variable":  [
+
+                                                              ]
+                                             },
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"valor\": 500,\n  \"tipo\": \"ENTRADA\",\n  \"tipoColeta\": \"SECO\",\n  \"conta\": {\n    \"id\": 1\n  },\n  \"data\": \"2024-11-23 15:07\"\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              }
+                                 }
+                 },
+                 {
+                     "name":  "listar contas",
+                     "event":  [
+
+                               ],
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "auth":  {
+                                                  "type":  "bearer",
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "value":  "{{token}}",
+                                                                     "type":  "string"
+                                                                 }
+                                                             ]
+                                              },
+                                     "description":  "",
+                                     "url":  {
+                                                 "raw":  "http://localhost:8080/api/conta",
+                                                 "protocol":  "http",
+                                                 "host":  [
+                                                              "localhost:8080"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "conta"
+                                                          ],
+                                                 "query":  [
+
+                                                           ],
+                                                 "variable":  [
+
+                                                              ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "listar movimentacoes",
+                     "event":  [
+
+                               ],
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "auth":  {
+                                                  "type":  "bearer",
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "value":  "{{token}}",
+                                                                     "type":  "string"
+                                                                 }
+                                                             ]
+                                              },
+                                     "description":  "",
+                                     "url":  {
+                                                 "raw":  "http://localhost:8080/api/movimentacao",
+                                                 "protocol":  "http",
+                                                 "host":  [
+                                                              "localhost:8080"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "movimentacao"
+                                                          ],
+                                                 "query":  [
+
+                                                           ],
+                                                 "variable":  [
+
+                                                              ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "listar pessoas fisicas",
+                     "event":  [
+
+                               ],
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "auth":  {
+                                                  "type":  "bearer",
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "value":  "{{token}}",
+                                                                     "type":  "string"
+                                                                 }
+                                                             ]
+                                              },
+                                     "description":  "",
+                                     "url":  {
+                                                 "raw":  "http://localhost:8080/api/pessoaFisica",
+                                                 "protocol":  "http",
+                                                 "host":  [
+                                                              "localhost:8080"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "pessoaFisica"
+                                                          ],
+                                                 "query":  [
+
+                                                           ],
+                                                 "variable":  [
+
+                                                              ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "saida",
+                     "event":  [
+
+                               ],
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "auth":  {
+                                                  "type":  "bearer",
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "value":  "{{token}}",
+                                                                     "type":  "string"
+                                                                 }
+                                                             ]
+                                              },
+                                     "description":  "",
+                                     "url":  {
+                                                 "raw":  "http://localhost:8080/api/movimentacao",
+                                                 "protocol":  "http",
+                                                 "host":  [
+                                                              "localhost:8080"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "movimentacao"
+                                                          ],
+                                                 "query":  [
+
+                                                           ],
+                                                 "variable":  [
+
+                                                              ]
+                                             },
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"valor\": 500,\n  \"tipo\": \"SAIDA\",\n  \"tipoColeta\": \"SECO\",\n  \"conta\": {\n    \"id\": 1\n  },\n  \"data\": \"2024-11-23 15:07\"\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              }
+                                 }
+                 },
+                 {
+                     "name":  "listar tokens",
+                     "event":  [
+
+                               ],
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "auth":  {
+                                                  "type":  "bearer",
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "value":  "{{token}}",
+                                                                     "type":  "string"
+                                                                 }
+                                                             ]
+                                              },
+                                     "description":  "",
+                                     "url":  {
+                                                 "raw":  "http://localhost:8080/api/token",
+                                                 "protocol":  "http",
+                                                 "host":  [
+                                                              "localhost:8080"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "token"
+                                                          ],
+                                                 "query":  [
+
+                                                           ],
+                                                 "variable":  [
+
+                                                              ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "listar movimentacoes por conta",
+                     "event":  [
+
+                               ],
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "auth":  {
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "type":  "string",
+                                                                     "value":  "{{token}}"
+                                                                 }
+                                                             ],
+                                                  "type":  "bearer"
+                                              },
+                                     "description":  "",
+                                     "url":  {
+                                                 "host":  [
+                                                              "localhost:8080"
+                                                          ],
+                                                 "query":  [
+
+                                                           ],
+                                                 "path":  [
+                                                              "api",
+                                                              "movimentacao",
+                                                              "conta",
+                                                              "1"
+                                                          ],
+                                                 "raw":  "http://localhost:8080/api/movimentacao/conta/1",
+                                                 "variable":  [
+
+                                                              ],
+                                                 "protocol":  "http"
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "listar tokens por conta",
+                     "event":  [
+
+                               ],
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "auth":  {
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "type":  "string",
+                                                                     "value":  "{{token}}"
+                                                                 }
+                                                             ],
+                                                  "type":  "bearer"
+                                              },
+                                     "description":  "",
+                                     "url":  {
+                                                 "host":  [
+                                                              "localhost:8080"
+                                                          ],
+                                                 "query":  [
+
+                                                           ],
+                                                 "path":  [
+                                                              "api",
+                                                              "token",
+                                                              "conta",
+                                                              "1"
+                                                          ],
+                                                 "raw":  "http://localhost:8080/api/token/conta/1",
+                                                 "variable":  [
+
+                                                              ],
+                                                 "protocol":  "http"
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "criar pessoaJuridica",
+                     "event":  [
+
+                               ],
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "auth":  {
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "type":  "string",
+                                                                     "value":  "{{token}}"
+                                                                 }
+                                                             ],
+                                                  "type":  "bearer"
+                                              },
+                                     "description":  "",
+                                     "url":  {
+                                                 "host":  [
+                                                              "localhost:8080"
+                                                          ],
+                                                 "query":  [
+
+                                                           ],
+                                                 "path":  [
+                                                              "api",
+                                                              "pessoaJuridica"
+                                                          ],
+                                                 "raw":  "http://localhost:8080/api/pessoaJuridica",
+                                                 "variable":  [
+
+                                                              ],
+                                                 "protocol":  "http"
+                                             },
+                                     "body":  {
+                                                  "raw":  "{\n  \"nome\": \"Cooperativa Teste\",\n  \"endereco\": \"Rua X, Y\",\n  \"conta\": {\n    \"agencia\": \"0001\",\n    \"numero\": \"33333\",\n    \"saldo\": 0\n  },\n  \"cnpj\": \"11222333000181\",\n  \"ramoAtividade\": \"reciclagem\"\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              },
+                                                  "mode":  "raw"
+                                              }
+                                 }
+                 },
+                 {
+                     "name":  "listar pessoas juridicas",
+                     "event":  [
+
+                               ],
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "auth":  {
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "type":  "string",
+                                                                     "value":  "{{token}}"
+                                                                 }
+                                                             ],
+                                                  "type":  "bearer"
+                                              },
+                                     "description":  "",
+                                     "url":  {
+                                                 "host":  [
+                                                              "localhost:8080"
+                                                          ],
+                                                 "query":  [
+
+                                                           ],
+                                                 "path":  [
+                                                              "api",
+                                                              "pessoaJuridica"
+                                                          ],
+                                                 "raw":  "http://localhost:8080/api/pessoaJuridica",
+                                                 "variable":  [
+
+                                                              ],
+                                                 "protocol":  "http"
+                                             }
+                                 }
+                 }
+             ],
+    "variable":  [
+                     {
+                         "key":  "token",
+                         "value":  ""
+                     }
+                 ]
 }

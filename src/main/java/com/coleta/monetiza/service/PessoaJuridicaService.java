@@ -102,6 +102,14 @@ public class PessoaJuridicaService extends AbstractService<PessoaJuridica> {
         return pessoaJuridicaRepository.findByRamoAtividadeContainingIgnoreCase(ramoAtividade);
     }
 
+	public Optional<PessoaJuridica> buscarPorCnpj(String cnpj) {
+		return pessoaJuridicaRepository.findByCnpj(cnpj);
+	}
+
+	public boolean existePorCnpj(String cnpj) {
+		return pessoaJuridicaRepository.existsByCnpj(cnpj);
+	}
+
 	private String validarCnpj(String cnpj, Long idAtual) {
 		String cnpjNormalizado = DocumentoValidator.normalizarCnpj(cnpj);
 		if (cnpjNormalizado == null) {

@@ -16,6 +16,9 @@ import com.coleta.monetiza.service.JwtService;
 import com.coleta.monetiza.service.UsuarioService;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
@@ -32,6 +35,16 @@ public class AuthController {
 
 	@PostMapping("/register")
 	@Operation(summary = "Cadastra um usuário")
+	@ApiResponses(value = {
+			@ApiResponse(responseCode = "201", description = "Usuário cadastrado com sucesso", content = {
+					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "400", description = "Dados inválidos", content = {
+					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "409", description = "E-mail já cadastrado", content = {
+					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "500", description = "Erro interno do servidor", content = {
+					@Content(mediaType = "application/json") })
+	})
 	public ResponseEntity<Usuario> register(@Valid @RequestBody RegisterRequest request) {
 		Usuario usuario = usuarioService.registrar(request.nome(), request.email(), request.senha());
 		return ResponseEntity.status(HttpStatus.CREATED).body(usuario);
@@ -39,6 +52,16 @@ public class AuthController {
 
 	@PostMapping("/login")
 	@Operation(summary = "Autentica um usuário e retorna um token JWT")
+	@ApiResponses(value = {
+			@ApiResponse(responseCode = "200", description = "Autenticado com sucesso", content = {
+					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "400", description = "Dados inválidos", content = {
+					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "401", description = "Credenciais inválidas", content = {
+					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "500", description = "Erro interno do servidor", content = {
+					@Content(mediaType = "application/json") })
+	})
 	public ResponseEntity<LoginResponse> login(@Valid @RequestBody LoginRequest request) {
 		Usuario usuario = usuarioService.autenticar(request.email(), request.senha());
 		String token = jwtService.gerarToken(usuario.getEmail());

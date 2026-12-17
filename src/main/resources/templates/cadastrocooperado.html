@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Cadastro de Cooperado')}"></head>
+<body class="app-body">
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<nav th:replace="~{layout :: menuPublico}"></nav>
+
+<main id="conteudo" class="app-container" tabindex="-1">
+    <section class="painel auth-painel">
+        <h1>Cadastro de Cooperado (Cooperativa)</h1>
+        <p class="texto-suave">Cadastre a cooperativa para gerenciar os colaboradores e receber as solicitações de
+            coleta.</p>
+
+        <p th:if="${erro}" th:text="${erro}" class="alerta alerta-erro"></p>
+
+        <form th:action="@{/cadastrocooperado}" method="post" th:object="${form}" class="form-grid">
+            <div class="campo campo-total">
+                <label for="nomeCooperativa">Nome da cooperativa</label>
+                <input type="text" id="nomeCooperativa" th:field="*{nomeCooperativa}" maxlength="60" required>
+            </div>
+            <div class="campo">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" th:field="*{email}" maxlength="150" required>
+            </div>
+            <div class="campo">
+                <label for="cnpj">CNPJ</label>
+                <input type="text" id="cnpj" th:field="*{cnpj}" placeholder="00.000.000/0000-00" required>
+            </div>
+            <div class="campo">
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" th:field="*{senha}" minlength="8" maxlength="100" required>
+            </div>
+            <div class="campo">
+                <label for="confirmacaoSenha">Confirmação de senha</label>
+                <input type="password" id="confirmacaoSenha" th:field="*{confirmacaoSenha}" minlength="8"
+                    maxlength="100" required>
+            </div>
+
+            <div class="campo campo-total secao-formulario">
+                <h2>Endereço</h2>
+            </div>
+            <div class="campo campo-total">
+                <label for="rua">Rua</label>
+                <input type="text" id="rua" th:field="*{rua}" maxlength="120" required>
+            </div>
+            <div class="campo">
+                <label for="numero">Número</label>
+                <input type="text" id="numero" th:field="*{numero}" maxlength="10" required>
+            </div>
+            <div class="campo">
+                <label for="bairro">Bairro</label>
+                <input type="text" id="bairro" th:field="*{bairro}" maxlength="60" required>
+            </div>
+            <div class="campo">
+                <label for="cidade">Cidade</label>
+                <input type="text" id="cidade" th:field="*{cidade}" maxlength="60" required>
+            </div>
+            <div class="campo">
+                <label for="estado">Estado (UF)</label>
+                <input type="text" id="estado" th:field="*{estado}" maxlength="2" required>
+            </div>
+            <div class="campo">
+                <label for="cep">CEP</label>
+                <input type="text" id="cep" th:field="*{cep}" placeholder="00000-000"
+                    pattern="[0-9]{5}-?[0-9]{3}" required>
+            </div>
+
+            <div class="campo campo-total">
+                <button type="submit" class="btn">Cadastrar-se como Cooperado</button>
+            </div>
+        </form>
+
+        <p class="texto-suave">Já tem conta? <a th:href="@{/}">Entrar</a></p>
+    </section>
+</main>
+
+<footer th:replace="~{layout :: creditos}"></footer>
+</body>
+</html>

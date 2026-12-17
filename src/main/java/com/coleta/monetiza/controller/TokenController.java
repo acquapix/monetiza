@@ -13,6 +13,9 @@ import com.coleta.monetiza.model.Token;
 import com.coleta.monetiza.service.TokenService;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
@@ -25,12 +28,26 @@ public class TokenController {
 
 	@GetMapping
 	@Operation(summary = "Retorna a lista de tokens")
+	@ApiResponses(value = {
+			@ApiResponse(responseCode = "200", description = "Resultado com sucesso", content = {
+					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "500", description = "Erro interno do servidor", content = {
+					@Content(mediaType = "application/json") })
+	})
 	public ResponseEntity<List<Token>> getAll() {
 		return ResponseEntity.ok(service.findAll());
 	}
 
 	@GetMapping("/{id}")
 	@Operation(summary = "Retorna um token pelo id")
+	@ApiResponses(value = {
+			@ApiResponse(responseCode = "200", description = "Resultado com sucesso", content = {
+					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "404", description = "Token não encontrado", content = {
+					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "500", description = "Erro interno do servidor", content = {
+					@Content(mediaType = "application/json") })
+	})
 	public ResponseEntity<Token> get(@PathVariable("id") Long id) {
 		return service.findById(id)
 				.map(ResponseEntity::ok)
@@ -39,6 +56,12 @@ public class TokenController {
 
 	@GetMapping("/conta/{id}")
 	@Operation(summary = "Retorna os tokens de uma conta")
+	@ApiResponses(value = {
+			@ApiResponse(responseCode = "200", description = "Resultado com sucesso", content = {
+					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "500", description = "Erro interno do servidor", content = {
+					@Content(mediaType = "application/json") })
+	})
 	public ResponseEntity<List<Token>> getByConta(@PathVariable("id") Long id) {
 		return ResponseEntity.ok(service.listarPorConta(id));
 	}

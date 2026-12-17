@@ -59,11 +59,19 @@ public class ContaController implements IController<Conta> {
 
 	@Override
 	@GetMapping(value = "/{id}", produces = "application/json")
+	@Operation(summary = "Retorna uma conta pelo ID")
+	@ApiResponses(value = {
+			@ApiResponse(responseCode = "200", description = "Resultado com sucesso", content = {
+					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "404", description = "Conta não encontrada", content = {
+					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "500", description = "Erro interno do servidor", content = {
+					@Content(mediaType = "application/json") })
+	})
 	public ResponseEntity<Conta> get(@PathVariable("id") Long id) {
 		Optional<Conta> conta = service.findById(id);
 		if (conta.isPresent()) {
 			return ResponseEntity.ok(conta.get());
-			// HTTP 200 OK
 		}
 		return ResponseEntity.notFound().build();
 	}
@@ -71,6 +79,14 @@ public class ContaController implements IController<Conta> {
 	@Override
 	@PostMapping
 	@Operation(summary = "Cria uma conta")
+	@ApiResponses(value = {
+			@ApiResponse(responseCode = "201", description = "Conta criada com sucesso", content = {
+					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "400", description = "Dados inválidos", content = {
+					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "500", description = "Erro interno do servidor", content = {
+					@Content(mediaType = "application/json") })
+	})
 	public ResponseEntity<Conta> post(@Valid @RequestBody Conta conta) {
 		service.create(conta);
 
@@ -85,6 +101,16 @@ public class ContaController implements IController<Conta> {
 	@Override
 	@PutMapping
 	@Operation(summary = "Atualiza uma conta")
+	@ApiResponses(value = {
+			@ApiResponse(responseCode = "200", description = "Conta atualizada com sucesso", content = {
+					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "400", description = "Dados inválidos", content = {
+					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "404", description = "Conta não encontrada", content = {
+					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "500", description = "Erro interno do servidor", content = {
+					@Content(mediaType = "application/json") })
+	})
 	public ResponseEntity<Conta> put(@Valid @RequestBody Conta conta) {
 		if (service.update(conta)) {
 			return ResponseEntity.ok(conta);
@@ -95,6 +121,16 @@ public class ContaController implements IController<Conta> {
 	@Override
 	@PatchMapping
 	@Operation(summary = "Atualiza parcialmente uma conta")
+	@ApiResponses(value = {
+			@ApiResponse(responseCode = "200", description = "Conta atualizada com sucesso", content = {
+					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "400", description = "Dados inválidos", content = {
+					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "404", description = "Conta não encontrada", content = {
+					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "500", description = "Erro interno do servidor", content = {
+					@Content(mediaType = "application/json") })
+	})
 	public ResponseEntity<Conta> patch(@RequestBody Conta conta) {
 		return service.patch(conta)
 				.map(ResponseEntity::ok)
@@ -104,6 +140,15 @@ public class ContaController implements IController<Conta> {
 	@Override
 	@DeleteMapping(value = "/{id}")
 	@Operation(summary = "Exclui uma conta")
+	@ApiResponses(value = {
+			@ApiResponse(responseCode = "204", description = "Conta excluída com sucesso"),
+			@ApiResponse(responseCode = "404", description = "Conta não encontrada", content = {
+					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "409", description = "Conta possui movimentações ou clientes vinculados", content = {
+					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "500", description = "Erro interno do servidor", content = {
+					@Content(mediaType = "application/json") })
+	})
 	public ResponseEntity<Conta> delete(@PathVariable("id") Long id) {
 		if (service.delete(id)) {
 			return ResponseEntity.noContent().build();

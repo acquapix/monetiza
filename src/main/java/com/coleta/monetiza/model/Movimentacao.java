@@ -49,6 +49,7 @@ public class Movimentacao extends AbstractEntity {
 
 	@ManyToOne(cascade = { CascadeType.MERGE })
 	@JoinColumn(name = "fk_conta_id", nullable = false)
+	@NotNull(message = "A conta da movimentação é obrigatória")
 	private Conta conta;
 
 	@Temporal(TemporalType.TIMESTAMP)

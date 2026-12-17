@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Subtipos de resíduo')}"></head>
+<body class="app-body">
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<nav th:replace="~{layout :: menu}"></nav>
+<main id="conteudo" class="app-container" tabindex="-1">
+    <section class="painel" aria-labelledby="titulo-pagina">
+        <div class="cabecalho-pagina">
+            <h1 id="titulo-pagina">Subtipos de resíduo</h1>
+            <p class="texto-suave">Consulte as opções disponíveis e cadastre subtipos para suas coletas.</p>
+        </div>
+        <p th:if="${mensagem}" th:text="${mensagem}" class="alerta alerta-sucesso" role="status"></p>
+        <p th:if="${erro}" th:text="${erro}" class="alerta alerta-erro" role="alert"></p>
+        <section th:each="tipo : ${tipos}" class="secao-subtipos" th:aria-label="'Categoria ' + ${tipo.descricao}">
+            <h2 th:text="${tipo.descricao}"></h2>
+            <div class="tabela-responsiva" role="region" th:aria-label="'Subtipos da categoria ' + ${tipo.descricao}" tabindex="0">
+                <table class="tabela">
+                    <caption class="sr-only" th:text="'Subtipos de resíduo ' + ${tipo.descricao}"></caption>
+                    <thead><tr><th scope="col">Nome</th><th scope="col">Origem</th></tr></thead>
+                    <tbody>
+                        <tr th:each="subtipo : ${subtipos}" th:if="${subtipo.categoria == tipo}">
+                            <td th:text="${subtipo.nome}"></td>
+                            <td><span th:class="'badge ' + ${subtipo.personalizado ? 'personalizado' : 'padrao'}" th:text="${subtipo.personalizado ? 'Personalizado' : 'Padrão do sistema'}"></span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </section>
+    <section class="painel" aria-labelledby="titulo-criar">
+        <div class="cabecalho-pagina">
+            <h2 id="titulo-criar">Criar subtipo personalizado</h2>
+            <p class="texto-suave">O novo subtipo ficará disponível apenas para sua conta.</p>
+        </div>
+        <form th:action="@{/subtipos}" method="post" class="form-grid">
+            <div class="campo"><label for="nome">Nome do subtipo</label><input type="text" id="nome" name="nome" maxlength="60" required></div>
+            <div class="campo"><label for="categoria">Categoria</label><select id="categoria" name="categoria" required><option value="">Selecione</option><option th:each="tipo : ${tipos}" th:value="${tipo}" th:text="${tipo.descricao}"></option></select></div>
+            <div class="campo-total acoes-formulario"><button type="submit" class="btn">Criar subtipo</button></div>
+        </form>
+    </section>
+</main>
+<footer th:replace="~{layout :: creditos}"></footer>
+</body>
+</html>
