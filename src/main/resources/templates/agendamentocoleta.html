@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Agendar coleta')}"></head>
+<body class="app-body">
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<nav th:replace="~{layout :: menu}"></nav>
+<main id="conteudo" class="app-container" tabindex="-1">
+    <section class="painel" aria-labelledby="titulo-pagina">
+        <div class="cabecalho-pagina">
+            <h1 id="titulo-pagina">Agendar coleta</h1>
+            <p class="texto-suave">Escolha o resíduo, o horário e a cooperativa que fará a coleta.</p>
+        </div>
+        <p th:if="${mensagem}" th:text="${mensagem}" class="alerta alerta-sucesso" role="status"></p>
+        <p th:if="${erro}" th:text="${erro}" class="alerta alerta-erro" role="alert"></p>
+        <form th:action="@{/agendamentocoleta}" method="post" th:object="${form}" class="form-grid">
+            <div class="campo">
+                <label for="categoria">Categoria</label>
+                <select id="categoria" th:field="*{categoria}" required>
+                    <option value="">Selecione</option>
+                    <option th:each="tipo : ${tipos}" th:value="${tipo}" th:text="${tipo.descricao}"></option>
+                </select>
+            </div>
+            <div class="campo">
+                <label for="subtipoId">Subtipo de resíduo</label>
+                <select id="subtipoId" th:field="*{subtipoId}" required>
+                    <option value="">Selecione a categoria primeiro</option>
+                    <option th:each="subtipo : ${subtipos}" th:value="${subtipo.id}"
+                        th:text="${subtipo.nome + ' (' + subtipo.categoria.descricao + ')'}"
+                        th:data-categoria="${subtipo.categoria}"></option>
+                </select>
+            </div>
+            <div class="campo">
+                <label for="dataHora">Data e hora da coleta</label>
+                <input type="datetime-local" id="dataHora" th:field="*{dataHora}" required>
+            </div>
+            <div class="campo">
+                <label for="local">Local da coleta</label>
+                <select id="local" th:field="*{local}" required>
+                    <option value="">Selecione</option>
+                    <option th:each="l : ${locais}" th:value="${l}" th:text="${l.descricao}"></option>
+                </select>
+            </div>
+            <div class="campo campo-total" id="enderecoEntregaGroup">
+                <label for="enderecoEntrega">Endereço do ponto de entrega no beneficiário</label>
+                <input type="text" id="enderecoEntrega" th:field="*{enderecoEntrega}" maxlength="160">
+            </div>
+            <div class="campo campo-total">
+                <label for="cooperativaId">Cooperativa</label>
+                <select id="cooperativaId" th:field="*{cooperativaId}" required>
+                    <option value="">Selecione</option>
+                    <option th:each="coop : ${cooperativas}" th:value="${coop.id}"
+                        th:text="${coop.nome + ' — CNPJ ' + coop.cnpj}"></option>
+                </select>
+            </div>
+            <div class="campo-total acoes-formulario">
+                <button type="submit" class="btn">Agendar coleta</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="painel" aria-labelledby="titulo-agendamentos">
+        <h2 id="titulo-agendamentos">Meus agendamentos</h2>
+        <div class="tabela-responsiva" role="region" aria-label="Meus agendamentos" tabindex="0">
+            <table class="tabela tabela-larga">
+                <caption class="sr-only">Coletas agendadas e concluídas</caption>
+                <thead><tr><th scope="col">Data e hora</th><th scope="col">Categoria</th><th scope="col">Subtipo</th><th scope="col">Local</th><th scope="col">Cooperativa</th><th scope="col">Status</th></tr></thead>
+                <tbody>
+                    <tr th:each="ag : ${agendamentos}">
+                        <td th:text="${ag.dataHoraFormatada}"></td>
+                        <td th:text="${ag.categoria.descricao}"></td>
+                        <td th:text="${ag.subtipo.nome}"></td>
+                        <td th:text="${ag.local.descricao}"></td>
+                        <td th:text="${ag.cooperativa.nome}"></td>
+                        <td><span th:class="'badge ' + ${ag.status.name()}" th:text="${ag.status.descricao}"></span></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(agendamentos)}"><td colspan="6" class="estado-vazio">Nenhum agendamento encontrado.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{layout :: creditos}"></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const categoria = document.getElementById('categoria');
+    const subtipo = document.getElementById('subtipoId');
+    const local = document.getElementById('local');
+    const grupoEndereco = document.getElementById('enderecoEntregaGroup');
+    const endereco = document.getElementById('enderecoEntrega');
+
+    function filtrarSubtipos() {
+        let selecaoVisivel = false;
+        Array.from(subtipo.options).forEach(function (opcao) {
+            const visivel = !opcao.value || opcao.dataset.categoria === categoria.value;
+            opcao.hidden = !visivel;
+            if (visivel && opcao.selected) selecaoVisivel = true;
+        });
+        if (!selecaoVisivel) subtipo.value = '';
+    }
+
+    function alternarEndereco() {
+        const mostrar = local.value === 'PONTO_ENTREGA';
+        grupoEndereco.hidden = !mostrar;
+        endereco.required = mostrar;
+        if (!mostrar) endereco.value = '';
+    }
+
+    categoria.addEventListener('change', filtrarSubtipos);
+    local.addEventListener('change', alternarEndereco);
+    filtrarSubtipos();
+    alternarEndereco();
+});
+</script>
+</body>
+</html>

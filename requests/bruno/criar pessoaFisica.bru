@@ -1,13 +1,17 @@
 meta {
-  name: criar pessoaColaboradora
+  name: criar pessoaFisica
   type: http
-  seq: 1
+  seq: 3
 }
 
 post {
-  url: http://localhost:8080/api/pessoaColaboradora
+  url: http://localhost:8080/api/pessoaFisica
   body: json
-  auth: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
 }
 
 body:json {
@@ -15,11 +19,11 @@ body:json {
     "nome": "João",
     "endereco": "Rua X, Y",
     "conta": {
-      "agencia": 11111,
+      "agencia": "11111",
       "numero": "22222",
-      "saldo": 1000
+      "saldo": 0
     },
-    "cpf": "11111111111",
+    "cpf": "52998224725",
     "profissao": "dev"
   }
 }

@@ -27,6 +27,7 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/pessoaFisica")
@@ -81,10 +82,14 @@ public class PessoaFisicaController implements IController<PessoaFisica> {
 	@ApiResponses(value = {
 			@ApiResponse(responseCode = "201", description = "Cliente criado com sucesso", content = {
 					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "400", description = "Dados inválidos", content = {
+					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "409", description = "CPF já cadastrado", content = {
+					@Content(mediaType = "application/json") }),
 			@ApiResponse(responseCode = "500", description = "Erro interno do servidor", content = {
 					@Content(mediaType = "application/json") })
 	})
-	public ResponseEntity<PessoaFisica> post(@RequestBody PessoaFisica pessoaFisica) {
+	public ResponseEntity<PessoaFisica> post(@Valid @RequestBody PessoaFisica pessoaFisica) {
 		service.create(pessoaFisica);
 
 		URI location = ServletUriComponentsBuilder
@@ -106,7 +111,7 @@ public class PessoaFisicaController implements IController<PessoaFisica> {
 			@ApiResponse(responseCode = "404", description = "Cliente não encontrado", content = {
 					@Content(mediaType = "application/json") })
 	})
-	public ResponseEntity<PessoaFisica> put(@RequestBody PessoaFisica pessoaFisica) {
+	public ResponseEntity<PessoaFisica> put(@Valid @RequestBody PessoaFisica pessoaFisica) {
 		if (service.update(pessoaFisica)) {
 			return ResponseEntity.ok(pessoaFisica);
 		}
@@ -125,18 +130,16 @@ public class PessoaFisicaController implements IController<PessoaFisica> {
 					@Content(mediaType = "application/json") })
 	})
 	public ResponseEntity<PessoaFisica> patch(@RequestBody PessoaFisica pessoaFisica) {
-		if (service.update(pessoaFisica)) {
-			return ResponseEntity.ok(pessoaFisica);
-		}
-		return ResponseEntity.notFound().build();
+		return service.patch(pessoaFisica)
+				.map(ResponseEntity::ok)
+				.orElseGet(() -> ResponseEntity.notFound().build());
 	}
 
 	@Override
 	@DeleteMapping(value = "/{id}")
 	@Operation(summary = "Exclui uma pessoa física")
 	@ApiResponses(value = {
-			@ApiResponse(responseCode = "200", description = "Resultado com sucesso", content = {
-					@Content(mediaType = "application/json") }),
+			@ApiResponse(responseCode = "204", description = "Pessoa física excluída com sucesso"),
 			@ApiResponse(responseCode = "500", description = "Erro interno do servidor", content = {
 					@Content(mediaType = "application/json") }),
 			@ApiResponse(responseCode = "404", description = "Cliente não encontrado", content = {

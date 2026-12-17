@@ -1,25 +1,24 @@
 meta {
   name: entrada
   type: http
-  seq: 4
+  seq: 5
 }
 
 post {
   url: http://localhost:8080/api/movimentacao
   body: json
-  auth: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
 }
 
 body:json {
   {
     "valor": 10,
     "tipo": "ENTRADA",
-    "tipoColeta": {
-      "seco": true,
-      "umido": false,
-      "eletroEletronico": true,
-      "subTipo": "teste"
-    },
+    "tipoColeta": "SECO",
     "conta": {
       "id": 1
     },

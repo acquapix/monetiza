@@ -4,14 +4,19 @@ import java.util.List;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
 public interface IController<T> {
    ResponseEntity<List<T>> getAll();
    ResponseEntity<Page<T>> getAll(Pageable pageable);
-   ResponseEntity<?> get(Long id);
+   ResponseEntity<T> get(Long id);
    ResponseEntity<T> post(T obj);
-   ResponseEntity<?> put(T obj);
-   ResponseEntity<?> patch(T obj);
-   ResponseEntity<?> delete(Long id);
+   default ResponseEntity<T> put(T obj) {
+      return ResponseEntity.status(HttpStatus.METHOD_NOT_ALLOWED).build();
+   }
+   default ResponseEntity<T> patch(T obj) {
+      return ResponseEntity.status(HttpStatus.METHOD_NOT_ALLOWED).build();
+   }
+   ResponseEntity<T> delete(Long id);
 }

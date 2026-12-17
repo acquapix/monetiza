@@ -27,19 +27,17 @@ public abstract class AbstractEntity implements Serializable {
 
     @Override
     public int hashCode() {
-        int hash = 7;
-        hash = 53 * hash + 
-                 Objects.hashCode(this.id != null ? this.id : 0);
-        return hash;
+        return Objects.hash(id);
     }
 
     @Override
     public boolean equals(Object obj) {
         if (this == obj)
             return true;
-        if (obj == null || getClass() != obj.getClass())
+        if (!(obj instanceof AbstractEntity other))
             return false;
-        final AbstractEntity other = (AbstractEntity) obj;
-        return Objects.equals(this.id, other.id);
+        boolean mesmaHierarquia = getClass().isAssignableFrom(other.getClass())
+                || other.getClass().isAssignableFrom(getClass());
+        return mesmaHierarquia && Objects.equals(this.id, other.id);
     }
 }

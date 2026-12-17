@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: Monetiza
+  profiles:
+    default: dev
+
+info:
+  application:
+    name: Monetiza
+    description: Monetiza
+    author: Audrin
+    version: '@project.version@'

@@ -1,11 +1,15 @@
 meta {
   name: token
   type: http
-  seq: 9
+  seq: 10
 }
 
 get {
   url: http://localhost:8080/api/token
   body: none
-  auth: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
 }

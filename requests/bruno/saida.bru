@@ -1,20 +1,24 @@
 meta {
   name: saida
   type: http
-  seq: 7
+  seq: 8
 }
 
 post {
   url: http://localhost:8080/api/movimentacao
   body: json
-  auth: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
 }
 
 body:json {
   {
-    "valor": 500,
+    "valor": 5,
     "tipo": "SAIDA",
-    "descricao": "teste",
+    "tipoColeta": "SECO",
     "conta": {
       "id": 1
     },

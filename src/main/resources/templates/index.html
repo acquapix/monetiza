@@ -1,33 +1,45 @@
-<!DOCTYPE HTML>
-<html xmlns="http://www.thymeleaf.org">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" th:href="@{/css/style.css}">
-        <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
-        <title>
-            LOGIN
-        </title>
-    </head>
-    <body id="login-container">
-            <div id="login-img">
-                <img th:src="@{/img/peglev-icon.png}" alt="PegLev">
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Entrar')}"></head>
+<body class="app-body">
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<nav th:replace="~{layout :: menuPublico}"></nav>
+
+<main id="conteudo" class="app-container" tabindex="-1">
+    <section class="painel auth-painel login-painel" aria-labelledby="titulo-login">
+        <div class="cabecalho-pagina">
+            <h1 id="titulo-login">Bem-vindo ao PegLev</h1>
+            <p class="texto-suave">Entre para gerenciar coletas, pontos e benefícios.</p>
+        </div>
+
+        <p th:if="${param.loginObrigatorio}" class="alerta alerta-aviso" role="status">Faça login para acessar o sistema.</p>
+        <p th:if="${erroLogin}" th:text="${erroLogin}" class="alerta alerta-erro" role="alert"></p>
+
+        <form th:action="@{/login}" method="post" class="form-grid">
+            <div class="campo campo-total">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" autocomplete="username" inputmode="email" required autofocus>
             </div>
-            <div id="login-card-container">
-                <div class="login-card-style">
-                    <form>
-                        <input type="text" placeholder="E-mail">
-                         <input type="password" placeholder="Senha">
-                        <a th:href="@{/principal}"><button type="button">Login</button></a>
-                    </form>
-                    <h1></h1>
-                    <p></p>
-                    <ul>
-                        <li><h3><a th:href="@{/cadastroclientepf}">CRIAR PESSOA FÍSICA</a></li></h3>
-                        <li><h3><a th:href="@{/cadastroclientepj}">CRIAR PESSOA JURÍDICA</a></li></h3>
-                    </ul>
-                </div>
-                <p class="credits">Desenvolvido por <a href="https://github.com/audrincp" target="_blank" rel="noopener noreferrer">@audrincp (Github)</a> aplicativo <a href="https://www.peglev.app" target="_blank" rel="noopener noreferrer">PegLevApp</a></p>
+            <div class="campo campo-total">
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" name="senha" autocomplete="current-password" required>
             </div>
-    </body>
+            <div class="campo-total acoes-formulario">
+                <button type="submit" class="btn">Entrar</button>
+            </div>
+        </form>
+
+        <div class="opcoes-cadastro">
+            <p class="texto-suave">Ainda não tem uma conta? Escolha seu perfil:</p>
+            <div class="botoes-cadastro">
+                <a th:href="@{/cadastrodestinador}" class="btn btn-secundario">Destinador</a>
+                <a th:href="@{/cadastrocolaborador}" class="btn btn-secundario">Colaborador</a>
+                <a th:href="@{/cadastrocooperado}" class="btn btn-secundario">Cooperado</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{layout :: creditos}"></footer>
+</body>
 </html>

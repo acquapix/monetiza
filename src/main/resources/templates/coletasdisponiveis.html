@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Coletas disponíveis')}"></head>
+<body class="app-body">
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<nav th:replace="~{layout :: menu}"></nav>
+<main id="conteudo" class="app-container" tabindex="-1">
+    <section class="painel" aria-labelledby="titulo-pagina">
+        <div class="cabecalho-pagina">
+            <h1 id="titulo-pagina">Coletas disponíveis</h1>
+            <p class="texto-suave">Cooperativa: <strong th:text="${cooperativa?.nome}"></strong></p>
+        </div>
+        <p th:if="${mensagem}" th:text="${mensagem}" class="alerta alerta-sucesso" role="status"></p>
+        <p th:if="${erro}" th:text="${erro}" class="alerta alerta-erro" role="alert"></p>
+        <h2>Aguardando coleta</h2>
+        <div class="tabela-responsiva" role="region" aria-label="Coletas aguardando atendimento" tabindex="0">
+            <table class="tabela tabela-larga">
+                <caption class="sr-only">Coletas pendentes da cooperativa</caption>
+                <thead><tr><th scope="col">Data e hora</th><th scope="col">Destinador</th><th scope="col">Resíduo</th><th scope="col">Local e endereço</th><th scope="col">Conclusão</th></tr></thead>
+                <tbody>
+                    <tr th:each="ag : ${agendamentos}">
+                        <td th:text="${ag.dataHoraFormatada}"></td>
+                        <td th:text="${ag.destinador.usuario.nome}"></td>
+                        <td><span th:text="${ag.categoria.descricao}"></span><br><span class="texto-suave" th:text="${ag.subtipo.nome}"></span></td>
+                        <td><strong th:text="${ag.local.descricao}"></strong><br><span class="texto-suave" th:if="${ag.local.name() == 'ENDERECO_DESTINADOR'}" th:text="${ag.destinador.enderecoCompleto}"></span><span class="texto-suave" th:if="${ag.local.name() == 'PONTO_ENTREGA'}" th:text="${ag.enderecoEntrega}"></span></td>
+                        <td class="celula-acao">
+                            <form th:action="@{/coletas/concluir}" method="post" class="form-inline">
+                                <input type="hidden" name="agendamentoId" th:value="${ag.id}">
+                                <div class="campo-peso"><label th:for="'peso-' + ${ag.id}">Peso em kg</label><input th:id="'peso-' + ${ag.id}" type="number" name="pesoKg" min="0.001" step="0.001" inputmode="decimal" placeholder="Ex.: 10,5" required></div>
+                                <button type="submit" class="btn btn-pequeno" th:aria-label="'Concluir coleta de ' + ${ag.destinador.usuario.nome}">Concluir</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(agendamentos)}"><td colspan="5" class="estado-vazio">Nenhuma coleta pendente.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <section class="painel" aria-labelledby="titulo-concluidas">
+        <h2 id="titulo-concluidas">Coletas concluídas por você</h2>
+        <div class="tabela-responsiva" role="region" aria-label="Coletas concluídas" tabindex="0">
+            <table class="tabela"><caption class="sr-only">Histórico de coletas concluídas</caption><thead><tr><th scope="col">Conclusão</th><th scope="col">Destinador</th><th scope="col">Resíduo</th><th scope="col">Peso (kg)</th><th scope="col">Pontos gerados</th></tr></thead>
+            <tbody><tr th:each="ag : ${concluidas}"><td th:text="${ag.dataConclusaoFormatada}"></td><td th:text="${ag.destinador.usuario.nome}"></td><td><span th:text="${ag.categoria.descricao}"></span><br><span class="texto-suave" th:text="${ag.subtipo.nome}"></span></td><td th:text="${ag.pesoKg}"></td><td th:text="${ag.pontosGerados}"></td></tr><tr th:if="${#lists.isEmpty(concluidas)}"><td colspan="5" class="estado-vazio">Nenhuma coleta concluída.</td></tr></tbody></table>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{layout :: creditos}"></footer>
+</body>
+</html>

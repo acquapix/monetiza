@@ -1,39 +1,53 @@
 <!DOCTYPE html>
-<html xmlns="http://www.thymeleaf.org">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Meu Perfil</title>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" th:href="@{/css/style.css}">
-</head>
-<body>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Meu perfil')}"></head>
+<body class="app-body">
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<nav th:replace="~{layout :: menu}"></nav>
+<main id="conteudo" class="app-container" tabindex="-1">
+    <section class="painel" aria-labelledby="titulo-pagina">
+        <div class="cabecalho-pagina">
+            <h1 id="titulo-pagina">Meu perfil</h1>
+            <p class="texto-suave">Confira os dados vinculados à sua conta.</p>
+        </div>
+        <div class="cards-grid">
+            <div class="card">
+                <h3>Nome</h3>
+                <p th:text="${usuario?.nome}"></p>
+            </div>
+            <div class="card">
+                <h3>E-mail</h3>
+                <p th:text="${usuario?.email}"></p>
+            </div>
+            <div class="card">
+                <h3>Tipo de conta</h3>
+                <p th:text="${perfilDescricao}"></p>
+            </div>
+        </div>
 
-  <div class="container">
-    <h1>Meu Perfil</h1>
-
-    <div class="profile-image-container">
-      <img src="https://avatars.githubusercontent.com/u/1713290?v=4" alt="Perfil" class="profile-image" />
-    </div>
-
-    <div class="info-section">
-      <h3>Dados pessoais:</h3>
-      <p>AUDRIN PEREIRA, 53 anos, DEVELOPER</p>
-
-      <h3>Formação:</h3>
-      <p>SISTEMAS PARA INTERNET - FATEC</p>
-      <p>ARTE PUBLICITARIA - ESCOLA PANAMERICANA DE ARTES</p>
-
-      <h3>Experiência:</h3>
-      <p>ABDL</p>
-      <p>SENAC</p>
-      <p>RÁDIO 95 FM</p>
-
-      <h3>Projetos:</h3>
-      <p>PEGLEV</p>
-      <p>EDUCADORES DO MEIO AMBIENTE</p>
-    </div>
-  </div>
-
+        <div th:if="${perfilNome == 'DESTINADOR' and destinador != null}" class="painel-interno">
+            <h2>Dados do destinador</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>CPF</h3>
+                    <p th:text="${destinador.cpf}"></p>
+                </div>
+                <div class="card">
+                    <h3>Endereço</h3>
+                    <p th:text="${destinador.enderecoCompleto}"></p>
+                </div>
+                <div class="card">
+                    <h3>Pontos</h3>
+                    <p class="valor-grande" th:text="${destinador.pontos}">0</p>
+                </div>
+                <div class="card">
+                    <h3>Tokens</h3>
+                    <p class="valor-grande" th:text="${destinador.tokens}">0</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{layout :: creditos}"></footer>
 </body>
 </html>

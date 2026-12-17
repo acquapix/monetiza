@@ -1,88 +1,50 @@
- <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" th:href="@{/css/style.css}">
-    <link rel="shortcut icon" href="./favicon.png" type="image/x-icon">
-    <title>Colaboradores</title>
-</head>
-<body id="table-page-container">
-    <div id="table-container">
-        <div id="table-header">
-            <h1>Bem vindo(a), <span id="admin-name"></span></h1>
-            <button id="create-btn">+ Cadastrar novo colaborador </button>
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Cooperativas')}"></head>
+<body class="app-body">
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<nav th:replace="~{layout :: menu}"></nav>
+<main id="conteudo" class="app-container" tabindex="-1">
+    <section class="painel" aria-labelledby="titulo-pagina">
+        <div class="cabecalho-pagina">
+            <h1 id="titulo-pagina">Cooperativas</h1>
+            <p class="texto-suave">Consulte as cooperativas cadastradas e selecione uma para registrar uma coleta.</p>
         </div>
-        <div id="table-overflow">
-            <table>
+        <div class="tabela-responsiva" role="region" aria-label="Lista de cooperativas" tabindex="0">
+            <table class="tabela tabela-larga">
+                <caption class="sr-only">Cooperativas cadastradas</caption>
                 <thead>
                     <tr>
-                        <th class="th-id">Id</th>
-                        <th>Nome</th>
-                        <th>E-mail</th>
-                        <th>Senha</th>
-                        <th>Telefone</th>
-                        <th>Endereço</th>
-                        <th>Estado</th>
-                        <th>CPF</th>
-                        <th>Editar dados</th>
-                        <th>Deletar cadastro</th>
+                        <th scope="col">ID</th>
+                        <th scope="col">Nome</th>
+                        <th scope="col">CNPJ</th>
+                        <th scope="col">Ramo de atividade</th>
+                        <th scope="col">Saldo</th>
+                        <th scope="col">Ação</th>
                     </tr>
                 </thead>
-                <tbody id="user-rows">
+                <tbody>
+                    <tr th:each="colaborador : ${colaboradores}">
+                        <td th:text="${colaborador.id}"></td>
+                        <td th:text="${colaborador.nome}"></td>
+                        <td th:text="${colaborador.cnpj}"></td>
+                        <td th:text="${colaborador.ramoAtividade}"></td>
+                        <td th:text="${colaborador.conta != null ? colaborador.conta.saldo : '-'}"></td>
+                        <td>
+                            <a th:if="${colaborador.conta != null}" class="btn btn-pequeno"
+                                th:href="@{/cadastrarcoleta(cooperativaId=${colaborador.id})}"
+                                th:aria-label="'Cadastrar coleta para ' + ${colaborador.nome}">Cadastrar coleta</a>
+                            <span th:unless="${colaborador.conta != null}" class="texto-suave">Sem conta</span>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(colaboradores)}">
+                        <td colspan="6" class="estado-vazio">Nenhuma cooperativa cadastrada.</td>
+                    </tr>
                 </tbody>
             </table>
         </div>
-        
-    </div>
-        <form class="hidden modal-form" id="edit-form">
-        <p class="modal-text">Cuidado! Você está editando as informações de um cliente. Prossiga com atenção!</p>
-        <input class="modal-input"type="text" value="" placeholder="Nome">
-        <input class="modal-input" type="text" value="" placeholder="Sobrenome">
-        <input class="modal-input" type="text" value="" placeholder="Telefone">
-        <input class="modal-input" type="text" value="" placeholder="CPF">
-        <input class="modal-input" type="text" value="" placeholder="Endereço">
-        <input class="modal-input" type="text" value="" placeholder="Estado">
-        <input class="modal-input" type="email" value="" placeholder="Email">
-        <input class="modal-input" type="text" value="" placeholder="Senha">
-        <input class="modal-button" type="submit" value="Salvar">
-    </form>
-    <form class="hidden modal-form" id="create-form">
-        <p class="modal-text">Cadastre os dados do novo cliente. Prossiga com atenção!</p>
-        <input class="modal-input" type="text" value="" placeholder="Nome">
-        <input class="modal-input" type="text" value="" placeholder="Sobrenome">
-        <input class="modal-input" type="text" value="" placeholder="Telefone">
-        <input class="modal-input" type="text" value="" placeholder="CPF">
-        <input class="modal-input" type="text" value="" placeholder="Endereço">
-        <input class="modal-input" type="text" value="" placeholder="Estado">
-        <input class="modal-input" type="email" value="" placeholder="Email">
-        <input class="modal-input" type="text" value="" placeholder="Senha">
-        <input class="modal-button" onclick="create(event)" type="button" value="Cadastrar novo usuário">
-    </form>
-    <h1>Listagem de Clientes</h1>
-        <table>
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Nome</th>
-                    <th>CPF</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr th:each="movimentacao : ${entrada}">
-                    <td th:text="${coleta.id}"></td>
-                    <td th:text="${coleta.tipo}"></td>
-                    <td th:text="${cliente.cpf}"></td>
-                    <td><a th:href="@{'/bonificar/' + ${coleta.id}}">Selecionar</a></td>
-                    <td>
-                        <form th:action="@{'/bonificar/' + ${coleta.id}}" method="post">
-                            <input type="submit" value="bonificar">
-                        </form>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-        <a th:href="@{/}">Voltar</a>
-
+    </section>
+</main>
+<footer th:replace="~{layout :: creditos}"></footer>
 </body>
 </html>

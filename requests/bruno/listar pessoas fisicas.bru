@@ -1,11 +1,15 @@
 meta {
-  name: listar pessoas colaboradoras
+  name: listar pessoas fisicas
   type: http
-  seq: 3
+  seq: 6
 }
 
 get {
-  url: http://localhost:8080/api/pessoaColaboradora
+  url: http://localhost:8080/api/pessoaFisica
   body: none
-  auth: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
 }

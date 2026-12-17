@@ -1,36 +1,49 @@
 <!DOCTYPE html>
-<html xmlns="http://www.thymeleaf.org">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" th:href="@{/css/style.css}">
-    <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
-    <title>Cadastro</title>
-</head>
-
-<body id="login-container">
-    <div id="login-img">
-        <img src="./img/peglev-icon.png" alt="PegLev">
-    </div>
-    <div id="login-card-container">
-        <div class="login-card-style">
-            <h1>CRIAR PESSOA JURÍDICA</h1>
-            <p></p>
-            <form th:action="@{/cadastroclientepj}" method=post th:object="${cliente}">
-                <input type="text" th:field="*{nome}" placeholder="Nome">
-                <input type="text" th:field="*{endereco}" placeholder="Endereço">
-                <input type="text" th:field="*{cnpj}" placeholder="CNPJ">
-                <input type="text" th:field="*{ramoAtividade}" placeholder="Ramo de atividade">
-                <input type="text" th:field="*{conta.agencia}" placeholder="Agência">
-                <input type="text" th:field="*{conta.numero}" placeholder="Número">
-                <button type="submit">CRIAR</button>
-            </form>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Cadastro de pessoa jurídica')}"></head>
+<body class="app-body">
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<nav th:replace="~{layout :: menu}"></nav>
+<main id="conteudo" class="app-container" tabindex="-1">
+    <section class="painel auth-painel" aria-labelledby="titulo-pagina">
+        <div class="cabecalho-pagina">
+            <h1 id="titulo-pagina">Cadastro de pessoa jurídica</h1>
+            <p class="texto-suave">Informe os dados da organização e da conta.</p>
         </div>
-        <p class="credits">Desenvolvido por <a href="https://github.com/audrincp" target="_blank" rel="">@audrincp
-                (Github)</a> aplicativo <a href="https://www.peglev.app" target="_blank"
-                rel="noopener noreferrer">PegLevApp</a></p>
-    </div>
+        <p th:if="${erro}" th:text="${erro}" class="alerta alerta-erro" role="alert"></p>
+        <form th:action="@{/cadastroclientepj}" method="post" th:object="${cliente}" class="form-grid">
+            <div class="campo campo-total">
+                <label for="nome">Nome da organização</label>
+                <input type="text" id="nome" th:field="*{nome}" autocomplete="organization" required autofocus>
+            </div>
+            <div class="campo campo-total">
+                <label for="endereco">Endereço completo</label>
+                <input type="text" id="endereco" th:field="*{endereco}" autocomplete="street-address" required>
+            </div>
+            <div class="campo">
+                <label for="cnpj">CNPJ</label>
+                <input type="text" id="cnpj" th:field="*{cnpj}" inputmode="numeric" placeholder="00.000.000/0000-00" required>
+            </div>
+            <div class="campo">
+                <label for="ramoAtividade">Ramo de atividade</label>
+                <input type="text" id="ramoAtividade" th:field="*{ramoAtividade}">
+            </div>
+            <div class="campo campo-total secao-formulario"><h2>Dados da conta</h2></div>
+            <div class="campo">
+                <label for="agencia">Agência</label>
+                <input type="text" id="agencia" th:field="*{conta.agencia}" required>
+            </div>
+            <div class="campo">
+                <label for="numero">Número da conta</label>
+                <input type="text" id="numero" th:field="*{conta.numero}" required>
+            </div>
+            <div class="campo-total acoes-formulario">
+                <button type="submit" class="btn">Cadastrar pessoa jurídica</button>
+                <a th:href="@{/principal}" class="btn btn-secundario">Cancelar</a>
+            </div>
+        </form>
+    </section>
+</main>
+<footer th:replace="~{layout :: creditos}"></footer>
 </body>
-
 </html>

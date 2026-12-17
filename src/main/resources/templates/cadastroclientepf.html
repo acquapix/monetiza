@@ -1,29 +1,49 @@
 <!DOCTYPE html>
-<html xmlns="http://www.thymeleaf.org">
-<head>
-	<meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" th:href="@{/css/style.css}">
-    <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
-    <title>Cadastro</title>
-</head>
-<body id="login-container">
-    <div id="login-img">
-        <img src="./img/peglev-icon.png" alt="PegLev">
-    </div>
-    <div id="login-card-container">
-        <div class="login-card-style">
-            <h1>CRIAR CONTA</h1>
-            <p></p>
-            <form th:action="@{/cadastroclientepf}" method=post th:object="${cliente}">
-                <input type="text" th:field="${cliente.nome}" placeholder="Nome">
-                <input type="text" th:field="${cliente.endereco}" placeholder="Endereço">
-                 <input type="text" th:field="${cliente.cpf}" placeholder="CPF">
-                 <input type="text" th:field="${cliente.profissao}" placeholder="Profissão">
-                <button type="submit">CRIAR</button>
-            </form>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Cadastro de pessoa física')}"></head>
+<body class="app-body">
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<nav th:replace="~{layout :: menu}"></nav>
+<main id="conteudo" class="app-container" tabindex="-1">
+    <section class="painel auth-painel" aria-labelledby="titulo-pagina">
+        <div class="cabecalho-pagina">
+            <h1 id="titulo-pagina">Cadastro de pessoa física</h1>
+            <p class="texto-suave">Preencha os dados pessoais, de contato e da conta.</p>
         </div>
-        <p class="credits">Desenvolvido por <a href="https://github.com/audrincp" target="_blank" rel="">@audrincp (Github)</a> aplicativo <a href="https://www.peglev.app" target="_blank" rel="noopener noreferrer">PegLevApp</a></p>
-    </div>
+        <p th:if="${erro}" th:text="${erro}" class="alerta alerta-erro" role="alert"></p>
+        <form th:action="@{/cadastroclientepf}" method="post" th:object="${cliente}" class="form-grid">
+            <div class="campo campo-total">
+                <label for="nome">Nome completo</label>
+                <input type="text" id="nome" th:field="*{nome}" autocomplete="name" required autofocus>
+            </div>
+            <div class="campo campo-total">
+                <label for="endereco">Endereço completo</label>
+                <input type="text" id="endereco" th:field="*{endereco}" autocomplete="street-address" required>
+            </div>
+            <div class="campo">
+                <label for="cpf">CPF</label>
+                <input type="text" id="cpf" th:field="*{cpf}" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" required>
+            </div>
+            <div class="campo">
+                <label for="profissao">Profissão <span class="texto-suave">(opcional)</span></label>
+                <input type="text" id="profissao" th:field="*{profissao}" autocomplete="organization-title">
+            </div>
+            <div class="campo campo-total secao-formulario"><h2>Dados da conta</h2></div>
+            <div class="campo">
+                <label for="agencia">Agência</label>
+                <input type="text" id="agencia" th:field="*{conta.agencia}" required>
+            </div>
+            <div class="campo">
+                <label for="numero">Número da conta</label>
+                <input type="text" id="numero" th:field="*{conta.numero}" required>
+            </div>
+            <div class="campo-total acoes-formulario">
+                <button type="submit" class="btn">Cadastrar pessoa física</button>
+                <a th:href="@{/principal}" class="btn btn-secundario">Cancelar</a>
+            </div>
+        </form>
+    </section>
+</main>
+<footer th:replace="~{layout :: creditos}"></footer>
 </body>
 </html>
